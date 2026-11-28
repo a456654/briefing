@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>每日简报 · 2026-11-29</title>
+<style>
+  :root {
+    --fg:#000000; --fg-soft:#141414; --bg:#ffffff; --muted:#5c5c60;
+    --line:#dcdcdf; --line-soft:#ededf0; --accent:#b3352b; --pill:rgba(120,120,128,.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg:#e9e9eb; --fg-soft:#c6c6ca; --bg:#111112; --muted:#8e8e93;
+      --line:#26262a; --line-soft:#1d1d20; --accent:#e37a6e; --pill:rgba(150,150,160,.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; padding: 26px 20px 76px; max-width: 720px;
+    background: var(--bg); color: var(--fg);
+    font: 16.5px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; padding: 22px 16px 64px; }
+  }
+  h1 {
+    font-size: 1.5em; font-weight: 700; line-height: 1.32;
+    letter-spacing: -.015em; margin: 0 0 .12em;
+  }
+  h2 {
+    position: relative;
+    font-size: .95em; font-weight: 650; letter-spacing: .1em; color: var(--fg-soft);
+    margin: 2.8em 0 1.05em; padding: 0 0 .5em .8em;
+    border-bottom: 1px solid var(--line);
+  }
+  h2::before {
+    content: ""; position: absolute; left: 0; top: .16em; bottom: .62em;
+    width: 3px; border-radius: 2px; background: var(--accent); opacity: .55;
+  }
+  h3 { font-size: 1.02em; font-weight: 650; margin: 1.7em 0 .55em; }
+  p { margin: 1.05em 0; }
+  li { margin: .55em 0; }
+  strong { font-weight: 650; }
+  a {
+    color: var(--accent); text-decoration: none;
+    border-bottom: 1px solid rgba(128,128,128,.34);
+  }
+  a:hover { border-bottom-color: var(--accent); }
+  blockquote {
+    margin: 1.2em 0; padding: .7em 1em; color: var(--fg-soft);
+    border-left: 3px solid var(--line); font-size: .95em;
+  }
+  /* 「> ▍→ 后果句」：黑色正文 + 红色竖线，从事实里跳出来 */
+  blockquote.soq {
+    margin: .85em 0 .2em; padding: .3em 0 .3em .95em;
+    border-left: 3px solid var(--accent);
+    color: var(--fg); font-size: .96em; line-height: 1.75; font-weight: 500;
+  }
+  blockquote.soq p { margin: .15em 0; }
+  /* 「> ▍推断」：整段推断，用不同底色再区分一层 */
+  blockquote.soi {
+    margin: .9em 0; padding: .85em 1em;
+    border-left: 3px solid #6b6b70; background: rgba(120,120,128,.07);
+    color: var(--fg); font-size: .96em; line-height: 1.78;
+  }
+  blockquote.soi p { margin: .3em 0; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
+  code {
+    background: var(--pill); padding: .12em .4em;
+    border-radius: 4px; font-size: .88em;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .9em; margin: 1.2em 0; }
+  th, td { border: 1px solid var(--line); padding: .5em .65em; text-align: left; vertical-align: top; }
+
+  /* 顶部时间戳 */
+  .stamp {
+    color: var(--muted); font-size: .78em; letter-spacing: .03em;
+    margin: 0 0 1.5em; display: flex; align-items: center; gap: .5em;
+  }
+  .stamp::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex: none;
+  }
+
+  /* 可信度标签 */
+  .tag {
+    display: inline-block; font-size: .75em; font-weight: 500; line-height: 1.6;
+    padding: .06em .5em; border-radius: 4px; margin-right: .45em;
+    vertical-align: .1em; white-space: nowrap;
+    background: var(--pill); color: var(--muted);
+  }
+  .tag.ev  { color: #2f7d4f; background: rgba(47,125,79,.13); }
+  .tag.off { color: #3a6ea5; background: rgba(58,110,165,.13); }
+  .tag.chk { color: #96660f; background: rgba(150,102,15,.15); }
+  @media (prefers-color-scheme: dark) {
+    .tag.ev  { color: #79d3a2; background: rgba(121,211,162,.15); }
+    .tag.off { color: #8dbdee; background: rgba(141,189,238,.15); }
+    .tag.chk { color: #e2b562; background: rgba(226,181,98,.16); }
+  }
+
+  /* 「→」后果句 */
+  .so {
+    display: block; margin: .55em 0 .15em; padding: .1em 0 .1em .8em;
+    border-left: 2px solid var(--accent);
+    color: var(--fg-soft); font-size: .95em; line-height: 1.7;
+  }
+
+  /* 新闻列表：去符号，用细分隔线 */
+  ul.news { list-style: none; padding: 0; margin: 0; }
+  ul.news > li {
+    margin: 0; padding: 1.1em 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  ul.news > li:first-child { border-top: none; padding-top: .15em; }
+  ul.news > li > p { margin: 0; }
+
+  /* 来源 */
+  .src {
+    display: block; margin-top: .55em;
+    font-size: .76em; color: var(--muted); letter-spacing: .03em;
+  }
+  .src a {
+    color: var(--muted); border-bottom: 1px dotted rgba(128,128,128,.45);
+  }
+  .src a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* 归档 */
+  nav.archive {
+    margin-top: 3.4em; padding-top: 1.4em;
+    border-top: 1px solid var(--line);
+  }
+  nav.archive h2 { margin: 0 0 .9em; border: none; padding: 0; }
+  .arcrow {
+    display: flex; align-items: baseline; gap: 1em;
+    padding: .55em 0; border-bottom: 1px solid var(--line-soft);
+  }
+  .arcrow:last-child { border-bottom: none; }
+  .ym { color: var(--muted); font-size: .8em; white-space: nowrap; min-width: 6.6em; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4em; }
+  .chips a {
+    display: inline-block; min-width: 2em; text-align: center;
+    padding: .06em .35em; border-radius: 5px;
+    font-size: .86em; font-variant-numeric: tabular-nums;
+    color: var(--fg-soft); background: var(--pill); border-bottom: none;
+  }
+  .chips a:hover { color: #fff; background: var(--accent); }
+  .empty { color: var(--muted); font-size: .86em; }
+
+  nav.back { margin-top: 3.4em; font-size: .9em; }
+</style>
+</head>
+<body>
+<p class="stamp">2026-11-29 07:55 更新 · 北京时间</p>
+<h1>每日简报 · 2026-11-29</h1>
+<h2>一句话</h2>
+<p><strong>台湾"九合一"落幕，蓝绿六都平分，核电公投与2028总统大选的门票同时被重新洗牌。</strong><br />
+这是赖清德任期中段的"期中考"，结果直接改写2028的起跑位置。</p>
+<h2>今日主线</h2>
+<h3>发生了什么</h3>
+<p>台湾2026年"九合一"地方选举与"废除非核家园"公投于<strong>11月28日</strong>同日投票，全台设<strong>1.8万余处</strong>投票所，选民约<strong>1965万</strong>人，应选公职近<strong>1.11万</strong>名。开票结果显示：<strong>蒋万安</strong>连任台北市长，民进党候选人<strong>沈伯洋</strong>承认败选；六都市长蓝绿各取三席，平分秋色。BBC中文与NPR均以实时更新方式报道开票进展，卫报称执政党取得"十年来最好成绩"。核电公投案与选举同日投票，为台湾近8年来第4度就核电议题公投。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/cwkgry00vk48o/trad?at_medium=RSS&amp;at_campaign=rss">BBC中文</a> · <a href="https://www.npr.org/2026/11/28/nx-s1-6055631/taiwans-local-elections-could-have-big-impact-on-geopolitics-across-the-region">NPR</a> · <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbWtxY0xzeFZUYi1CaTR4ajJHalY2ZTRjYlU3c01yLVNQVFdkMkJ5RXJqYi1rSXJvM05KeDM3N0V0OUdRTm15TDh1X2JKbGVPUVVKLVFYV2ktamJUdWdwWkJqbm1SazRPaG5DSWpjZ3A2Rk9TdHZnb2lxWFRRWFNLeHEtdHpYMUZ6d0xUbVJVaTh0Z1cwLWszQWpROUpSQVdycWEzS2YxQUjSAa4BQVVfeXFMTUtISzhUbEprTGxfcWJkbEJzbC1Hd2JsOXh4MGcwUzhkMGhsMXdfTVZ5d3hPcGNYSkNsZ3BzLWxDaFAtc0hIUHpaak9NVVM0Y3BzeGM4NFpJTGpEU21YcklmTkFkeWtqQ0ljU3RQVXBaWmJCR3BQcnlLUngxVWlNS3I3cEJpbFJqVjhYZE41NllMUW1qY0NJa21pUG50VHBZQi0xTG9GNU5wTktqUzN3?oc=5">卫报</a></span></p>
+<h3>为什么重要</h3>
+<blockquote class="soi"><p>▍推断：<strong>这场选举的真正标的不是地方治理，是2028的提名顺位。</strong> 台北市长连任者历来是总统大选的热门起点，蒋万安守住台北，等于拿到一张可兑现的入场券；沈伯洋败选则让民进党在首都的布局被迫重来。六都平分意味着没有一方拿到压倒性授权，赖清德的"期中考"是不及格也不致命——这会让他在两岸与能源两条线上更依赖基本盘而非中间选民。核电公投与选举捆绑，把能源议题从技术问题变成动员工具，无论结果如何，台湾的电力结构争论都不会因一次投票收口。</p>
+</blockquote>
+<h3>接下来看什么</h3>
+<ul>
+<li>核电公投案的最终票数与各市县差异，是否与政党得票高度重合</li>
+<li>沈伯洋败选后民进党台北布局的接棒人选</li>
+<li>六都议会席次分布，决定2028前地方资源的分配</li>
+<li>蓝营内部台中、新北胜败对2028初选排序的影响</li>
+</ul>
+<hr />
+<h2>国内</h2>
+<p><strong>① 文化遗产保护"十五五"规划印发</strong></p>
+<p>中共中央办公厅、国务院办公厅印发《文化遗产保护传承"十五五"规划》，四川等省已跟进出台省级版本，9部门联合印发地方规划。这是"十五五"开局阶段文化领域的顶层文件。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMif0FVX3lxTFBrNlp3QTd4ZWgyUjRtTmNZODFIdjBBT29Gc3ZndW5IcnhqbGpDZmVwNjhpOUpjWU9qelhrSFcwMUFHRVF3ekt3aVhSOWFfb1JyLW1QOGlJSk04VzBRcU5HTHdONVZQa085TmxrZF9xcWIzeFRBV0VUdk1NeXNZQVE?oc=5">人民日报</a></span></p>
+<blockquote class="soq"><p>▍→ 地方文旅项目立项口径将随省级规划收紧。</p>
+</blockquote>
+<hr />
+<p><strong>② 四川省委十二届十次全会举行</strong></p>
+<p>中共四川省委十二届十次全会召开，省委同步举行新闻发布会解读全会精神，主题为"持之以恒推进全面从严治党"的系统部署，并召开党外人士座谈会征求对全会文件的意见。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE9fcmxKM2M0dDFxZHl3RjdFaXJjVjRPVDVnSDBNS3VwMWJKZDBSRTZuWEZuMzBpQmphYW1FQWhRWWZGZTdTeXc3ZjRpcDZJV1RpMGxRY2FTZG5Mc1c3YXdmSVVxcw?oc=5">四川新闻</a></span></p>
+<blockquote class="soq"><p>▍→ 省级人事与纪检部署进入落地窗口期。</p>
+</blockquote>
+<hr />
+<p><strong>③ 内蒙古第十二次党代会主席团第三次会议</strong></p>
+<p>中国共产党内蒙古自治区第十二次代表大会主席团举行第三次会议，自治区党委举行新闻发布会介绍大会相关情况，各代表团讨论党代会报告与纪委工作报告。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxQRW5nM2duWDZrazh1Z09saV9kQ1AyU0Zkbnozb1VOb3ZWdlJyZXQyN1hZYS1yNUViZTNDS0I4NUo4UW0xTl9CLTZVV1h3UWtxdTVHVlhIcEc3Q0RRMWRrZnpBbHdtV2s1S2ZBR0xyUmFPWF92LTJDdVlGVDZTVjhPczJXaHFfdEdfRG9veg?oc=5">搜狐</a></span></p>
+<blockquote class="soq"><p>▍→ 换届人事名单将在闭幕会上一次性揭晓。</p>
+</blockquote>
+<hr />
+<p><strong>④ 云南第十二次党代会各团讨论报告</strong></p>
+<p>云南省第十二次党代会各代表团继续讨论党代会报告和省纪委工作报告，官方发布"数说云南"称产业投资占比达<strong>52.1%</strong>，并推出"旅居云南"新提法。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE16VC1jUHNwenZyaVNhY2xwVFZwTGNGN0RJbllwRVhDM24zRUdYYVFreHE2dkU1RFFFTWVCamdHd3o0NU5DZnRoeEdiZ2Z6V2ExSzBldlJsUGZiMVE3UVJ4RHdxNEVZUQ?oc=5">昆明信息港</a></span></p>
+<blockquote class="soq"><p>▍→ 产业投资占比成为省级政绩考核的显性指标。</p>
+</blockquote>
+<hr />
+<p><strong>⑤ 珠海航展前瞻：三型舰载机将同框</strong></p>
+<p>歼-35、歼-15T、空警-600将在珠海航展再次同框，歼-35A已飞抵珠海首次真机进馆展出，直-20T首次公开亮相，18家山东企业参展。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTFBpOWhGaGhLdC1HblZ1OGthcWdXMTdFSVdVbDBpdnFVb3R0WENydVdCYzRkbU8wdlEydWhYXzcwcU14Z1ZwcGFJbEJrU25NRHdLT05jbk41d09HaVZFa3hEOG00YnAzZw?oc=5">东方财富</a></span></p>
+<blockquote class="soq"><p>▍→ 舰载机谱系公开节奏与航母部署进度挂钩。</p>
+</blockquote>
+<hr />
+<h2>国际</h2>
+<p><strong>⑥ 西班牙大选投票，极右或首次入阁</strong></p>
+<p>西班牙<strong>11月29日</strong>举行提前大选，选前民调显示执政的社会党籍首相桑切斯面临挑战，极右翼Vox党魁阿巴斯卡尔被POLITICO称为"造王者"。这是欧洲左翼最后堡垒之一的关键测试。<span class="src">来源：<a href="https://www.npr.org/2026/11/28/nx-s1-6053057-e1/why-spains-upcoming-election-matters-to-the-world">NPR</a> · <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxQYmlfSHdKSTdkTFh0R0VDUEpKbW1BaEY5VUo5Q0hBbFpmR3Z0WDY0QXVZejlUTnhyWjNhcDgwSW93MTVZaGd2TDZ1enpUWFlkMC1qc2dzaDBqOXZCUzRzUlU3NG9IdmItMGwzR1dDSmp0WF8wSXBrZUxQTldyNm1iQnoxVzFTdTI4TkFUYmVqTEl1M0E?oc=5">POLITICO</a></span></p>
+<blockquote class="soq"><p>▍→ 若Vox入阁，欧盟财政规则谈判多一个否决点。</p>
+</blockquote>
+<hr />
+<p><strong>⑦ 内塔尼亚胡提议与埃森科特轮值总理</strong></p>
+<p>以色列总理内塔尼亚胡提议与竞争对手、前总参谋长埃森科特组建联合政府并轮流担任总理，埃森科特回应邀其面谈，双方定于周日会谈。正直党与民主党已就双边组阁协议达成一致。<span class="src">来源：<a href="https://www.aljazeera.com/news/2026/11/28/israels-eisenkot-offers-immediate-talks-with-netanyahu-to-test-seriousness">半岛</a> · <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxOTjdfRG9sUzBhdU1yV3RxLW1CdXhKVDBLa1JuNGZtYUZoUTZ3c3UxQS1SUXdDUW5WU1ZpOUZsUnVhQkE5N3JJUFotdEhzR0RGLW4yZXItVkNqMW9BS3M0T3dhUW9MUGVCSnNmX011VFdtckZRbGVVWkw3LUhSeHBnRmJhMFBhYjVGV2wxQ3pkUFk4dG5LUUV2S09MWFdVc2M5?oc=5">纽约时报</a></span></p>
+<blockquote class="soq"><p>▍→ 轮值方案若成，加沙战后安排谈判换人主导。</p>
+</blockquote>
+<hr />
+<p><strong>⑧ 阿根廷阻挠福克兰油气钻探败诉</strong></p>
+<p>国际仲裁机构驳回阿根廷阻止福克兰群岛附近油气钻探的请求，英国政府要求布宜诺斯艾利斯停止对岛屿的"经济施压"。项目由英以合资企业推进。<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/c84gnq3qq9rno?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://www.theguardian.com/uk-news/2026/nov/28/argentina-oil-drilling-falkland-islands-international-tribunal">卫报</a></span></p>
+<blockquote class="soq"><p>▍→ 南大西洋勘探许可开闸，阿根廷外交筹码减少。</p>
+</blockquote>
+<hr />
+<p><strong>⑨ 缅甸军政府空袭婚礼与学校致数十死</strong></p>
+<p>缅甸军政府近日空袭造成数十名平民死亡，目标包括一处婚礼场所和一所学校。报道未给出可独立核实的完整伤亡名单。<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/cm752q30q5leo?at_medium=RSS&amp;at_campaign=rss">BBC</a></span></p>
+<blockquote class="soq"><p>▍→ 东盟人道通道谈判再添阻力。</p>
+</blockquote>
+<hr />
+<p><strong>⑩ 无国界医生：加沙诊所遇袭两员工死亡</strong></p>
+<p>无国界医生称以色列空袭加沙一处医疗诊所致其<strong>2名</strong>员工死亡，以军称打击目标是"哈马斯武装人员"，世卫组织予以谴责。<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/cm5y10yydln3o?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxPd19UM1d3dHFXQ1ZyOGUzMFV1UlNHNDlRQTE2cWppTmFfd19UOTlFbWtxZkp6bXpTYTRDdXRXM1dEREhxZXhScER4bUh3MVF2a0xnY0J6QnM5WkpUSm5JaFl0b0s5QkE5OVBTV2dMMFdXU2U2cU1HSU5PeVhaM0QzMm1UZlV4NnpOa3k1RlFRckdmek02R0NDNTRBS0thY3hGUXZackthM2FKZTN4dDlWTjBhLWNaSHk2clkta253MWlUWjQ?oc=5">AP</a></span></p>
+<blockquote class="soq"><p>▍→ 援助组织在加沙的作业半径进一步收缩。</p>
+</blockquote>
+<hr />
+<p><strong>⑪ 英国就业与养老金部遭网攻下线系统</strong></p>
+<p>英国就业与养老金部（DWP）确认遭网络攻击，被迫将养老金与福利系统下线，称支付未受影响。这是英国支出最大政府部门首次公开此类事件。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE90ZjR6MFNuUzZkWjJ0T3ZoWFk5c254NnBqaFBwUUxaTWtJbTBtZGh5TEY4SjEyZ3hta1d2UUg1b3I2V0RpeVpNeXVpUVNJMFJzQk5JUnpweTN1SEU?oc=5">BBC</a></span></p>
+<blockquote class="soq"><p>▍→ 福利系统恢复时间决定数百万笔发放是否延迟。</p>
+</blockquote>
+<hr />
+<h2>数据与日程</h2>
+<p><strong>⑫ 台湾选民约1965万，公职近1.11万名</strong></p>
+<p>本次"九合一"应选公职近<strong>1.11万</strong>名，投票所<strong>1.8万余处</strong>，选民约<strong>1965万</strong>人。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/live/c60evlqlpx32t/trad?at_medium=RSS&amp;at_campaign=rss">BBC</a></span></p>
+<blockquote class="soq"><p>▍→ 投票率高低直接决定公投案能否过门槛。</p>
+</blockquote>
+<hr />
+<p><strong>⑬ 西班牙周日投票，桑切斯寻求连任</strong></p>
+<p>西班牙<strong>11月29日</strong>举行提前大选，选前各方均称竞争激烈、极化程度为近年之最。<span class="src">来源：<a href="https://www.npr.org/2026/11/28/nx-s1-6053057-e1/why-spains-upcoming-election-matters-to-the-world">NPR</a></span></p>
+<blockquote class="soq"><p>▍→ 组阁谈判时长决定西班牙2027预算能否按时通过。</p>
+</blockquote>
+<hr />
+<p><strong>⑭ 刚果（金）埃博拉病例达1.2万例</strong></p>
+<p>刚果（金）东部埃博拉疫情累计病例达<strong>1.2万</strong>例，叛军与政府军交战干扰防控，部分响应人员撤离。<span class="src">来源：<a href="https://www.npr.org/2026/11/26/g-s1-155957/congo-ebola-responders">NPR</a></span></p>
+<blockquote class="soq"><p>▍→ 防控中断将把疫情外溢风险推给邻国。</p>
+</blockquote>
+<hr />
+<h2>两个判断</h2>
+<h3>判断一 · 往回看（因果）</h3>
+<blockquote class="soi"><p>▍推断：<strong>台湾这场选举的机制，是"期中惩罚"被地方治理稀释。</strong> 六都平分说明选民把中央执政与地方治理分开结算：对赖清德的两岸与能源路线不满，不等于把票投给蓝营的地方候选人。核电公投与选举同日投票是关键设计——它把能源议题从技术争论拉回动员场，让基本盘在低关注度的地方选举中被激活。真正在算的账是2028：蒋万安守住台北，等于把"连任市长→总统候选人"这条路径重新走通；沈伯洋败选则让民进党在首都失去一个可培养的全国性人物。蓝营在台中、新北的胜负，会直接决定党内初选的排序筹码。</p>
+</blockquote>
+<h3>判断二 · 往前看（预测）</h3>
+<blockquote class="soi"><p>▍推断：<strong>如果六都平分的结果被蓝营解读为"2028可赢"，那么在2027年3月31日前，应该看到国民党内至少两位潜在总统候选人公开表态参选或启动初选机制。</strong> 可检验的现象是：台中、新北胜选者是否在2027年一季度内成立全国性办公室或启动跨县市辅选。若到明年3月底仍无人公开表态、初选规则也未公布，说明这场选举被各方读成"僵局"而非"转折"，2028的提名会拖到下半年。</p>
+</blockquote>
+<hr />
+<h2>纠偏</h2>
+<ul>
+<li><strong>"执政党取得十年来最好成绩"与"六都平分"并存</strong>：卫报标题强调执政党地方选举结果为十年最佳，但六都市长席次蓝绿各三，两者并不矛盾——前者指总席次或得票率，后者指六都。读者不应把"最好成绩"读成"大胜"。</li>
+<li><strong>核电公投结果未在条目中给出</strong>：现有条目只报道投票举行与开票进行，未提供公投最终票数。本简报不对公投是否通过作任何判断。</li>
+<li><strong>沈伯洋败选原因</strong>：BBC提及选前取消"选前之夜"与交通争议，但这是学者分析，非选举结果归因的定论。</li>
+</ul>
+<hr />
+<h2>本期未覆盖</h2>
+<ul>
+<li><strong>香港宏福苑大火一周年</strong>：纽约时报报道民众纪念、港府未办官方活动、家属仍在等待问责，但条目为单一来源且涉及敏感表述，未做独立核实，故不列入正文。</li>
+<li><strong>特朗普新一轮对华关税细节</strong>：纽约时报称报告中被提及数百次，但具体税率、生效时间、覆盖清单未在条目中给出，无法写成硬信息。</li>
+<li><strong>英伟达暂停对东南亚销售部分芯片</strong>：涉及马来西亚、新加坡、泰国、印尼数据中心订单，但"知情人士"来源，美国商务部新规仍为"拟议"，未生效。</li>
+<li><strong>华为与中国AI融资环境</strong>：纽约时报两篇分析性报道，无新增可核查数据。</li>
+<li><strong>乌克兰无人机与克里米亚大桥</strong>：CBS与Independent报道，后者为"计划"性质，未发生，不列入事实栏。</li>
+</ul>
+<hr />
+<h2>本周对账</h2>
+<p>本周为首次运行，无往期可对账。</p>
+<hr />
+<h2>本周一件事</h2>
+<p><strong>台湾"九合一"：一场被设计成"期中考试"的选举，真正在考的是2028</strong></p>
+<p>要理解这场选举，得先看清它的制度设计。台湾的"九合一"每四年一次，固定在总统任期中间的年尾举行，这个时间点不是巧合——它天然被当作对现任总统的信任投票。但"九合一"同时选出县市长、地方议员、乡镇村里长等近1.11万名公职人员，层级从直辖市一路铺到村里。这意味着同一张选票上，既有对中央执政的全国性表态，也有对"我家门口路灯修没修"的地方性结算。两种逻辑混在一起，结果就是：全国性议题的惩罚效应被地方治理的惯性稀释。</p>
+<p>这次的结果——六都蓝绿各三、蒋万安连任台北、沈伯洋承认败选——正好落在这个"稀释"的区间里。它不是某一方的压倒性胜利，也不是执政党的崩盘。卫报说执政党取得"十年来最好成绩"，半岛说在野党赢下台北市长连任，两个标题都对，因为它们各自挑了一个维度。读者如果只看一个标题，就会误判这场选举的性质。</p>
+<p>（判断）真正值得想清楚的，是核电公投为什么被绑在同一天投票。台湾近8年来已经就核电议题公投了4次，这个频率说明它不是一次性的政策表决，而是一个反复被用来动员基本盘的工具。能源议题的技术复杂性——供电稳定性、电价、碳排、核废料处置——在公投场上会被压缩成一个是非题，而是非题最容易按政党认同投票。所以公投的真正功能不是决定能源政策，而是在低关注度的地方选举中，把那些本来不会出门投票的基本盘拉出来。这是一种制度化的动员设计。</p>
+<p>（判断）对2028的影响，关键不在谁赢了几个市，而在"连任市长"这条路径是否被重新走通。台北市长历来是总统大选的热门起点，蒋万安守住台北，等于把自己放进了一个可兑现的序列里；沈伯洋败选，则让民进党在首都失去了一个可以培养成全国性人物的人选。但这条路径不是自动的——它需要胜选者在接下来两年里把地方政绩转化为全国知名度，而这恰恰是最容易断掉的一环。蓝营在台中、新北的胜负，会决定党内初选的排序筹码：赢的人有资格谈"我替你打下了中部"，输的人只能等下一次。</p>
+<p>（判断）我的判断是：这场选举会被各方读成"僵局"而非"转折"。理由是六都平分没有给出清晰的授权信号，核电公投的结果无论通过与否都不会终结能源争论，而2028的提名机制在明年一季度之前不会明朗。如果这个判断成立，那么在2027年3月31日前，应该看到国民党内至少两位潜在候选人公开表态参选或启动初选机制——可检验的现象是台中、新北胜选者是否在明年一季度内成立全国性办公室或启动跨县市辅选。若到明年3月底仍无人公开表态、初选规则也未公布，说明这场选举被读成了"谁也没赢"，2028的提名会拖到下半年，届时两岸与能源两条线的政策不确定性会同步拉长。</p>
+<p>对一名中国大陆的大学生来说，这场选举的可迁移之处不在结果，而在制度设计：把不同层级的选举捆在同一天，用高动员议题拉高低关注度选举的投票率，这是一种可以被观察、被比较的机制。它提醒我们，读任何一场选举，先看它把哪些议题绑在了一起，再看谁因此多走了几步路去投票。</p><nav class="back"><a href="../index.html">← 返回最新一期</a></nav>
+</body>
+</html>
