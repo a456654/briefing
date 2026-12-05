@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>每日简报 · 2026-12-05</title>
+<style>
+  :root {
+    --fg:#000000; --fg-soft:#141414; --bg:#ffffff; --muted:#5c5c60;
+    --line:#dcdcdf; --line-soft:#ededf0; --accent:#b3352b; --pill:rgba(120,120,128,.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg:#e9e9eb; --fg-soft:#c6c6ca; --bg:#111112; --muted:#8e8e93;
+      --line:#26262a; --line-soft:#1d1d20; --accent:#e37a6e; --pill:rgba(150,150,160,.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; padding: 26px 20px 76px; max-width: 720px;
+    background: var(--bg); color: var(--fg);
+    font: 16.5px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; padding: 22px 16px 64px; }
+  }
+  h1 {
+    font-size: 1.5em; font-weight: 700; line-height: 1.32;
+    letter-spacing: -.015em; margin: 0 0 .12em;
+  }
+  h2 {
+    position: relative;
+    font-size: .95em; font-weight: 650; letter-spacing: .1em; color: var(--fg-soft);
+    margin: 2.8em 0 1.05em; padding: 0 0 .5em .8em;
+    border-bottom: 1px solid var(--line);
+  }
+  h2::before {
+    content: ""; position: absolute; left: 0; top: .16em; bottom: .62em;
+    width: 3px; border-radius: 2px; background: var(--accent); opacity: .55;
+  }
+  h3 { font-size: 1.02em; font-weight: 650; margin: 1.7em 0 .55em; }
+  p { margin: 1.05em 0; }
+  li { margin: .55em 0; }
+  strong { font-weight: 650; }
+  a {
+    color: var(--accent); text-decoration: none;
+    border-bottom: 1px solid rgba(128,128,128,.34);
+  }
+  a:hover { border-bottom-color: var(--accent); }
+  blockquote {
+    margin: 1.2em 0; padding: .7em 1em; color: var(--fg-soft);
+    border-left: 3px solid var(--line); font-size: .95em;
+  }
+  /* 「> ▍→ 后果句」：黑色正文 + 红色竖线，从事实里跳出来 */
+  blockquote.soq {
+    margin: .85em 0 .2em; padding: .3em 0 .3em .95em;
+    border-left: 3px solid var(--accent);
+    color: var(--fg); font-size: .96em; line-height: 1.75; font-weight: 500;
+  }
+  blockquote.soq p { margin: .15em 0; }
+  /* 「> ▍推断」：整段推断，用不同底色再区分一层 */
+  blockquote.soi {
+    margin: .9em 0; padding: .85em 1em;
+    border-left: 3px solid #6b6b70; background: rgba(120,120,128,.07);
+    color: var(--fg); font-size: .96em; line-height: 1.78;
+  }
+  blockquote.soi p { margin: .3em 0; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
+  code {
+    background: var(--pill); padding: .12em .4em;
+    border-radius: 4px; font-size: .88em;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .9em; margin: 1.2em 0; }
+  th, td { border: 1px solid var(--line); padding: .5em .65em; text-align: left; vertical-align: top; }
+
+  /* 顶部时间戳 */
+  .stamp {
+    color: var(--muted); font-size: .78em; letter-spacing: .03em;
+    margin: 0 0 1.5em; display: flex; align-items: center; gap: .5em;
+  }
+  .stamp::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex: none;
+  }
+
+  /* 可信度标签 */
+  .tag {
+    display: inline-block; font-size: .75em; font-weight: 500; line-height: 1.6;
+    padding: .06em .5em; border-radius: 4px; margin-right: .45em;
+    vertical-align: .1em; white-space: nowrap;
+    background: var(--pill); color: var(--muted);
+  }
+  .tag.ev  { color: #2f7d4f; background: rgba(47,125,79,.13); }
+  .tag.off { color: #3a6ea5; background: rgba(58,110,165,.13); }
+  .tag.chk { color: #96660f; background: rgba(150,102,15,.15); }
+  @media (prefers-color-scheme: dark) {
+    .tag.ev  { color: #79d3a2; background: rgba(121,211,162,.15); }
+    .tag.off { color: #8dbdee; background: rgba(141,189,238,.15); }
+    .tag.chk { color: #e2b562; background: rgba(226,181,98,.16); }
+  }
+
+  /* 「→」后果句 */
+  .so {
+    display: block; margin: .55em 0 .15em; padding: .1em 0 .1em .8em;
+    border-left: 2px solid var(--accent);
+    color: var(--fg-soft); font-size: .95em; line-height: 1.7;
+  }
+
+  /* 新闻列表：去符号，用细分隔线 */
+  ul.news { list-style: none; padding: 0; margin: 0; }
+  ul.news > li {
+    margin: 0; padding: 1.1em 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  ul.news > li:first-child { border-top: none; padding-top: .15em; }
+  ul.news > li > p { margin: 0; }
+
+  /* 来源 */
+  .src {
+    display: block; margin-top: .55em;
+    font-size: .76em; color: var(--muted); letter-spacing: .03em;
+  }
+  .src a {
+    color: var(--muted); border-bottom: 1px dotted rgba(128,128,128,.45);
+  }
+  .src a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* 归档 */
+  nav.archive {
+    margin-top: 3.4em; padding-top: 1.4em;
+    border-top: 1px solid var(--line);
+  }
+  nav.archive h2 { margin: 0 0 .9em; border: none; padding: 0; }
+  .arcrow {
+    display: flex; align-items: baseline; gap: 1em;
+    padding: .55em 0; border-bottom: 1px solid var(--line-soft);
+  }
+  .arcrow:last-child { border-bottom: none; }
+  .ym { color: var(--muted); font-size: .8em; white-space: nowrap; min-width: 6.6em; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4em; }
+  .chips a {
+    display: inline-block; min-width: 2em; text-align: center;
+    padding: .06em .35em; border-radius: 5px;
+    font-size: .86em; font-variant-numeric: tabular-nums;
+    color: var(--fg-soft); background: var(--pill); border-bottom: none;
+  }
+  .chips a:hover { color: #fff; background: var(--accent); }
+  .empty { color: var(--muted); font-size: .86em; }
+
+  nav.back { margin-top: 3.4em; font-size: .9em; }
+</style>
+</head>
+<body>
+<p class="stamp">2026-12-05 08:07 更新 · 北京时间</p>
+<h1>每日简报 · 2026-12-05</h1>
+<h2>一句话</h2>
+<p><strong>英伟达的国会听证从"芯片去哪了"转向"谁在中间放行"，调查对象正从公司扩到商务部。</strong><br />
+黄仁勋作证三小时，参议员不满，转而推动传票董事会。</p>
+<h2>今日主线</h2>
+<h3>发生了什么</h3>
+<p><strong>英伟达CEO黄仁勋</strong>于 <strong>12 月 3 日</strong>出席参议院银行委员会听证，持续约 <strong>3 小时</strong>，两党议员质询同样严厉。他首次公开承认持有联邦安全许可，并披露与黄乐关系的具体时间线；同时承认相关芯片存在走私至中国的渠道。<strong>12 月 4 日</strong>，特朗普受访称仍支持黄仁勋，但表示共和党人可自由调查，对调查结果持开放态度，并称芯片是"世界上最有力量的武器"。参议员 <strong>Van Hollen</strong> 指商务部长 <strong>Lutnick</strong> 早知走私警告却"什么都没做"，部分参议员已推动传唤英伟达董事会。同日英伟达股价下跌，拖累美股。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/ckr5g7z3dmljo/trad?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://cn.nytimes.com/usa/20261204/trump-nvidia-jensen-huang/?utm_source=RSS">NYT</a> · <a href="https://www.npr.org/2026/12/04/nx-s1-6063602/nvidia-jensen-huang-van-hollen-trump-lutnick">NPR</a></span></p>
+<h3>为什么重要</h3>
+<blockquote class="soi"><p>▍推断：<strong>这条线的重心已经从出口管制移到行政问责。</strong> 走私若只是企业失察，罚钱了事；一旦坐实商务部知情不报，就变成"谁批准、谁放行"的政治问题，英伟达从被监管者变成证据提供者。特朗普"支持但开放调查"的措辞，等于把保护伞收了一半——他保留了对结果的事后解释权，却不再承担事前担保的成本。对市场而言，真正定价的不是罚款金额，而是董事会是否被传唤：那意味着公司内部邮件、合规记录进入公开程序。</p>
+</blockquote>
+<h3>接下来看什么</h3>
+<ul>
+<li>参议院是否正式发出对英伟达董事会的传票，以及传票范围是否覆盖对华销售审批记录</li>
+<li>商务部是否就 Lutnick"知情未动"的指控作出书面回应</li>
+<li>英伟达下一份财报或 8-K 中是否出现与调查相关的风险披露措辞变化</li>
+</ul>
+<hr />
+<h2>国内</h2>
+<p><strong>① 香港蔡天凤案三被告谋杀罪成判终身</strong></p>
+<p>香港法院裁定蔡天凤案前夫家 <strong>3 名被告</strong>谋杀罪成立，判处终身监禁。控辩双方对作案过程提出 <strong>3 个互相矛盾的版本</strong>，陪审团采信控方。案件自 2023 年案发起即受香港及海外媒体持续关注。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/crd61xx27y1wo/trad?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://www.bbc.co.uk/news/articles/cw987pe0mj3go?at_medium=RSS&amp;at_campaign=rss">BBC World</a></span></p>
+<blockquote class="soq"><p>▍→ 终身监禁口径确立，后续同类财产纠纷命案量刑参照此案。</p>
+</blockquote>
+<hr />
+<p><strong>② 黄之锋就 10 年刑期提出上诉</strong></p>
+<p>黄之锋上月因"勾结外国势力危害国家安全"罪被判囚 <strong>10 年</strong>，现已就刑期提出上诉。上诉理由与理据未公开。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/cmgj3wzwwj6vo/trad?at_medium=RSS&amp;at_campaign=rss">BBC</a></span></p>
+<blockquote class="soq"><p>▍→ 上诉排期决定该案在二审前是否形成新的量刑参照。</p>
+</blockquote>
+<hr />
+<p><strong>③ 拟立法限制人与机器人情感陪伴关系</strong></p>
+<p>监管部门提出新规草案，拟限制人类与机器人建立情感关系，针对"过度情感陪伴"设定边界。具体条款、适用范围与生效时间未在报道中披露。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/cm1wrzz0lwrvo/trad?at_medium=RSS&amp;at_campaign=rss">BBC</a></span></p>
+<blockquote class="soq"><p>▍→ 陪伴类AI产品的合规成本上升，产品设计需前置情感交互审查。</p>
+</blockquote>
+<hr />
+<p><strong>④ 下架约 50 万部微短剧，套路化遭整治</strong></p>
+<p>监管部门表示已下架约 <strong>50 万部</strong>被认定粗俗、内容重复或情节套路化的微短剧，"霸道总裁"、穿越等常见类型受重点整治。下架口径与平台自查标准未公开。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/cwm2my7v3j56o/trad?at_medium=RSS&amp;at_campaign=rss">BBC</a></span></p>
+<blockquote class="soq"><p>▍→ 短剧平台库存缩水，投流预算转向已过审存量与自制。</p>
+</blockquote>
+<hr />
+<p><strong>⑤ 中餐制作技艺入选联合国非遗名录</strong></p>
+<p>联合国教科文组织将中餐相关制作技艺列入非物质文化遗产名录，申报内容包括<strong>兰州牛肉面、腐乳、馒头</strong>的制作技艺。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/cmjwjyw14vyeo/trad?at_medium=RSS&amp;at_campaign=rss">BBC</a></span></p>
+<blockquote class="soq"><p>▍→ 地方餐饮与食品出口多了一个可用的文化背书标签。</p>
+</blockquote>
+<hr />
+<h2>国际</h2>
+<p><strong>⑥ 俄核武研发中心爆炸致 5 人死亡</strong></p>
+<p>俄罗斯主要核武器研发研究机构发生爆炸，<strong>5 人</strong>死亡。应急部门称无辐射泄漏威胁。爆炸原因与设施受损情况未公布。<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/c8zx9325q13eo?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxPQnl5LXlEZGI0bERSN3owTUJEeHpidk95UzNhYzlSaFE0XzZ4VnNXekY4NURUYmNEMjZPZ3BnVkdfYjZpcHFPUUpJT3BodnRwdzFYdmlodG1LVXR0SUY5SVZPb2sxanZIU3VWZVFEd0JqbHlFRWxrWFJodE1UU2xMYy0yU2VJcDJ3?oc=5">AP via Google</a></span></p>
+<blockquote class="soq"><p>▍→ 核设施安全叙事受压，俄方需自证无泄漏以稳住外部合作。</p>
+</blockquote>
+<hr />
+<p><strong>⑦ 英法否认俄方公布的领导人通话记录</strong></p>
+<p>俄方公布所谓英国领导人 <strong>Burnham</strong> 与法国总统 <strong>马克龙</strong>通话记录，英法两国联合声明否认其真实性，称俄方说法是"新低点"，并已互相召见大使。俄外长称记录"是真实的"，俄方威胁采取"对等行动"。<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/ck987p066nllo?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://news.google.com/rss/articles/CBMipgJBVV95cUxQcmNYSjZSTUs5VjBIRUV2eE9CN2lKdWFPTmNmUlVGTllEZjVKc0tPemlZZUF1UERxa1BuS3lGd29Kd3NMUVVsN5MQlA4cmFfY3FyTk9PSG1Ed2JHUzhySjFual9WUUpVbUFUTkhoS0lzVk1GaTVWbkJHblNfa0pjRUItNGRFX3BLTEp2QXpIQTlJZWg5WWhKdFJ2YVJaZ3dLb0poNFRzYTB1RHVfTFVtV21LbjV3OUpnbjY3X0t1dEZzaUNsQks0S284Wi13UUFhR1VETEhENVUxbnM1WHllNmhmbWQ0bVJvMmN0eFdOc2FQTFM4U0IzeUp6WFRnV0tfNW50Ni1zYVBLcWdQZlhyd2dyd0tqLUVoeXhmVmE5NC15TU9aYUE?oc=5">Guardian</a></span></p>
+<blockquote class="soq"><p>▍→ 外交照会升级，英法对俄沟通渠道收窄，误判成本上升。</p>
+</blockquote>
+<hr />
+<p><strong>⑧ 美 11 月非农意外减少 6000 人</strong></p>
+<p>美国 <strong>11 月</strong>非农就业减少 <strong>6000 人</strong>，经济学家预期为增加 <strong>9 万人</strong>。数据发布于美联储议息会议前。<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/c5y4jgzp8n3mo?at_medium=RSS&amp;at_campaign=rss">BBC</a></span></p>
+<blockquote class="soq"><p>▍→ 降息预期升温，美元与美债利率的定价先于议息会议重估。</p>
+</blockquote>
+<hr />
+<p><strong>⑨ 特朗普前国安顾问博尔顿因涉密材料获刑 6 个月</strong></p>
+<p>博尔顿因不当处理涉密材料被判 <strong>6 个月</strong>监禁，事由包括与家人分享涵盖高层简报与会议的日记内容。<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/cwvg2ryy4np3o?at_medium=RSS&amp;at_campaign=rss">BBC</a></span></p>
+<blockquote class="soq"><p>▍→ 涉密材料案量刑落定，前官员回忆录出版前的审查会更严。</p>
+</blockquote>
+<hr />
+<p><strong>⑩ 委内瑞拉反对派领袖结束流亡返国</strong></p>
+<p><strong>Edmundo González</strong> 返回委内瑞拉。他被广泛认为赢得了上一次总统选举，两年前为避捕离境赴西班牙。<span class="src">来源：<a href="https://www.theguardian.com/world/2026/dec/04/edmundo-gonzalez-returns-exile-venezuela">Guardian</a> · <a href="https://www.npr.org/2026/12/04/nx-s1-6064742/edmundo-gonzalez-venezuela-return">NPR</a></span></p>
+<blockquote class="soq"><p>▍→ 返国即测试马杜罗政府的逮捕意愿，反对派筹码重新上桌。</p>
+</blockquote>
+<hr />
+<p><strong>⑪ 古巴谴责飞机飞越哈瓦那散发传单</strong></p>
+<p>两架小型飞机飞越哈瓦那散发传单，要求自由选举与言论自由。古巴总统 <strong>Díaz-Canel</strong> 称其为"反革命挑衅"和领空侵犯。<span class="src">来源：<a href="https://www.npr.org/2026/12/04/nx-s1-6065247/planes-drop-leaflets-cuba">NPR</a> · <a href="https://www.aljazeera.com/news/2026/12/4/mystery-planes-over-havana-what-happened-and-why-is-cuba-concerned?traffic_source=rss">Al Jazeera</a></span></p>
+<blockquote class="soq"><p>▍→ 领空被侵入而未拦截，古巴防空能力的可信度被公开打折。</p>
+</blockquote>
+<hr />
+<h2>数据与日程</h2>
+<p><strong>⑫ 美国约 3000 万人无医保</strong></p>
+<p>美国 CDC 数据显示 <strong>2026 年</strong>约 <strong>3000 万</strong>美国人没有医疗保险，原因是补贴到期与成本上升。<span class="src">来源：<a href="https://www.aljazeera.com/news/2026/12/4/nearly-30-million-americans-are-without-health-insurance-in-2026-cdc?traffic_source=rss">Al Jazeera</a></span></p>
+<blockquote class="soq"><p>▍→ 补贴续期的政治压力集中在中期选举前的预算谈判。</p>
+</blockquote>
+<hr />
+<p><strong>⑬ 俄军 11 月伤亡 6.8 万，仅换取 20 平方公里</strong></p>
+<p>据 Al Jazeera 引述数据，俄军 <strong>11 月</strong>损失约 <strong>6.8 万名</strong>士兵，同期在乌克兰方向仅获得约 <strong>20 平方公里</strong>。Bloomberg 称乌方重新夺回部分地面。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNV1lScFpwN1V0MmdzWjM4SHp5REdKMl9PamtyaHdBeTE4bTJLZVNKLXZHdm1uZGVIT3Yxb0xtTDNpZklqblc4SWlmeVhXUS1xYlM4a3hPQkZYbWVDZ1Y1VWo0WDNiT012dmtNNWVQSGdkRHE3LWh2Rkc3ZkRnRGtRaXUtTVlUN2czdUlzUmtqRWZjV3Vra29GRUQzelFIYmZ2UUIzRHhMMFZBeTNUUEJSZl9Ra3M?oc=5">Al Jazeera via Google</a></span></p>
+<blockquote class="soq"><p>▍→ 单位面积伤亡成本上升，俄方补充兵员的财政压力加大。</p>
+</blockquote>
+<hr />
+<p><strong>⑭ 德国军方称俄导弹进入波兰是"明确信号"</strong></p>
+<p>德国军方负责人称，俄导弹进入波兰领空是向西方发出的"明确信号"，并称"不是意外"。波兰方面威胁在乌克兰领空拦截俄无人机与导弹。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxPVzNoSll3a210RlN1Sm1CUnp0aVptbE5xaWZYNTBhYnpxLTNRSjAybzVuVkRzazhCcmxwd3JpX2JIWWIwaTFBeWtERDU1d1QxVUNsajhIaE4xcHJGUzlHeXVpSUtiOE5wS2pVaTQta1Z1Z3ZCeEUyNGJHZ0lGVzhyWkt2b0pYb3QyRG9TdG1tOEh4RjQ1LTg1TmdrRFBVRWlmVWtKakszUzEzSWJEaDR4QnFQNG5hRkphd29xRm4ycm1zcC1sb1RyLW9rTUNvU3JCOHVN?oc=5">Reuters via Google</a> · <a href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxPcXQ5aEtLdzU3dXpTNFJQMXBNTHZUQUtheDFMM2I2VENneDJsU2J4V01KeWotRUxmeDBHSlZpYVEwcTFQWndLZ1ZjbVZjTzVKSVZrZTJTZFR4NGdwaEJrZHpOMUhCbElnZXJzbTkwZzhtZHNmcThnUFBybjZrVXRnMzcycWVCSF9xUFpBNVNrT0UxWVBCYkY5TkRuOThQS3NqamRUX2VMbEFzNFY1dWY2aWl4RjdiNmJiTnphRUM0RDhUYUlrRGtPOGFBRXl0bUR2ZDhJ?oc=5">France 24 via Google</a></span></p>
+<blockquote class="soq"><p>▍→ 北约防空缺口被公开点名，波兰拦截授权成下一个决策点。</p>
+</blockquote>
+<hr />
+<h2>两个判断</h2>
+<h3>判断一 · 往回看（因果）</h3>
+<blockquote class="soi"><p>▍推断：<strong>英伟达案的关键变量不是芯片流向，而是审批链条上谁签了字。</strong> 黄仁勋承认走私渠道存在，这在技术上并不新鲜；真正改变局面的是他把"联邦安全许可"和具体时间线摆到台面上——这等于承认公司高层与安全体系有直接接口。参议员随即把矛头转向商务部长 Lutnick，逻辑很清楚：如果企业有许可、有合规义务、有走私事实，那么中间必然存在一个"知情未处置"的行政环节。特朗普"支持但开放调查"的表态，是在为这个环节预留切割空间：他不必现在决定保谁，只需保证结果出来时自己不是被追责的一方。市场下跌反映的不是罚款预期，而是董事会记录可能被公开。</p>
+</blockquote>
+<h3>判断二 · 往前看（预测）</h3>
+<blockquote class="soi"><p>▍推断：<strong>如果参议院对英伟达董事会的传票是真的，那么在 2027 年 1 月 31 日之前，应该看到至少一份董事会层面的书面回应或 8-K 披露，明确提及国会调查。</strong> 若到期只有 CEO 个人层面的继续作证、而无董事会集体回应，说明传票停留在政治表态阶段，这轮抛售是情绪而非定价。可检验的观察点是英伟达投资者关系页面与 SEC EDGAR 上该公司 8-K 的"其他事项"条目。</p>
+</blockquote>
+<hr />
+<h2>纠偏</h2>
+<ul>
+<li><strong>"黄仁勋承认芯片被走私到中国"</strong> 的表述需精确：他承认的是走私渠道存在，而非承认公司主导走私。两者在法律责任上差别很大，转述时不应合并。</li>
+<li><strong>俄核中心爆炸"无辐射泄漏"</strong> 目前只有俄应急部门单方口径，无独立机构取样数据，属<span class="tag off">官方口径</span>，不宜写成已确认事实。</li>
+<li><strong>"美国 11 月非农减少 6000 人"</strong> 为初值，后续会有两次修正，单月负值在修正后翻正的历史案例不少，不宜直接当作衰退信号。</li>
+</ul>
+<hr />
+<h2>本期未覆盖</h2>
+<ul>
+<li><strong>英法俄"通话记录"事件的文件真伪</strong>：目前只有各方声明与互相指责，没有任何一方公布可核验的原始文件，无法判断泄露内容的具体条款，故只写外交动作、不写内容。</li>
+<li><strong>SpaceX 百万颗卫星计划获批</strong>：BBC 报道提及美监管机构批准推进，但批准文件编号、附条件与环境评估结论均未读到原文，规模数字（100 万颗）无法交叉核实，暂不列入。</li>
+<li><strong>中国微短剧下架 50 万部的统计口径</strong>：下架主体是平台自查还是监管指令、统计区间多长，报道均未说明，数字虽大但不可比。</li>
+<li><strong>日本东京站台推人案的司法进展</strong>：仅有案发与逮捕信息，起诉罪名与是否涉及移民政策调整的因果链尚不成立，等起诉书。</li>
+</ul><nav class="back"><a href="../index.html">← 返回最新一期</a></nav>
+</body>
+</html>
