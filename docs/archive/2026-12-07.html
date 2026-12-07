@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>每日简报 · 2026-12-07</title>
+<style>
+  :root {
+    --fg:#000000; --fg-soft:#141414; --bg:#ffffff; --muted:#5c5c60;
+    --line:#dcdcdf; --line-soft:#ededf0; --accent:#b3352b; --pill:rgba(120,120,128,.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg:#e9e9eb; --fg-soft:#c6c6ca; --bg:#111112; --muted:#8e8e93;
+      --line:#26262a; --line-soft:#1d1d20; --accent:#e37a6e; --pill:rgba(150,150,160,.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; padding: 26px 20px 76px; max-width: 720px;
+    background: var(--bg); color: var(--fg);
+    font: 16.5px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; padding: 22px 16px 64px; }
+  }
+  h1 {
+    font-size: 1.5em; font-weight: 700; line-height: 1.32;
+    letter-spacing: -.015em; margin: 0 0 .12em;
+  }
+  h2 {
+    position: relative;
+    font-size: .95em; font-weight: 650; letter-spacing: .1em; color: var(--fg-soft);
+    margin: 2.8em 0 1.05em; padding: 0 0 .5em .8em;
+    border-bottom: 1px solid var(--line);
+  }
+  h2::before {
+    content: ""; position: absolute; left: 0; top: .16em; bottom: .62em;
+    width: 3px; border-radius: 2px; background: var(--accent); opacity: .55;
+  }
+  h3 { font-size: 1.02em; font-weight: 650; margin: 1.7em 0 .55em; }
+  p { margin: 1.05em 0; }
+  li { margin: .55em 0; }
+  strong { font-weight: 650; }
+  a {
+    color: var(--accent); text-decoration: none;
+    border-bottom: 1px solid rgba(128,128,128,.34);
+  }
+  a:hover { border-bottom-color: var(--accent); }
+  blockquote {
+    margin: 1.2em 0; padding: .7em 1em; color: var(--fg-soft);
+    border-left: 3px solid var(--line); font-size: .95em;
+  }
+  /* 「> ▍→ 后果句」：黑色正文 + 红色竖线，从事实里跳出来 */
+  blockquote.soq {
+    margin: .85em 0 .2em; padding: .3em 0 .3em .95em;
+    border-left: 3px solid var(--accent);
+    color: var(--fg); font-size: .96em; line-height: 1.75; font-weight: 500;
+  }
+  blockquote.soq p { margin: .15em 0; }
+  /* 「> ▍推断」：整段推断，用不同底色再区分一层 */
+  blockquote.soi {
+    margin: .9em 0; padding: .85em 1em;
+    border-left: 3px solid #6b6b70; background: rgba(120,120,128,.07);
+    color: var(--fg); font-size: .96em; line-height: 1.78;
+  }
+  blockquote.soi p { margin: .3em 0; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
+  code {
+    background: var(--pill); padding: .12em .4em;
+    border-radius: 4px; font-size: .88em;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .9em; margin: 1.2em 0; }
+  th, td { border: 1px solid var(--line); padding: .5em .65em; text-align: left; vertical-align: top; }
+
+  /* 顶部时间戳 */
+  .stamp {
+    color: var(--muted); font-size: .78em; letter-spacing: .03em;
+    margin: 0 0 1.5em; display: flex; align-items: center; gap: .5em;
+  }
+  .stamp::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex: none;
+  }
+
+  /* 可信度标签 */
+  .tag {
+    display: inline-block; font-size: .75em; font-weight: 500; line-height: 1.6;
+    padding: .06em .5em; border-radius: 4px; margin-right: .45em;
+    vertical-align: .1em; white-space: nowrap;
+    background: var(--pill); color: var(--muted);
+  }
+  .tag.ev  { color: #2f7d4f; background: rgba(47,125,79,.13); }
+  .tag.off { color: #3a6ea5; background: rgba(58,110,165,.13); }
+  .tag.chk { color: #96660f; background: rgba(150,102,15,.15); }
+  @media (prefers-color-scheme: dark) {
+    .tag.ev  { color: #79d3a2; background: rgba(121,211,162,.15); }
+    .tag.off { color: #8dbdee; background: rgba(141,189,238,.15); }
+    .tag.chk { color: #e2b562; background: rgba(226,181,98,.16); }
+  }
+
+  /* 「→」后果句 */
+  .so {
+    display: block; margin: .55em 0 .15em; padding: .1em 0 .1em .8em;
+    border-left: 2px solid var(--accent);
+    color: var(--fg-soft); font-size: .95em; line-height: 1.7;
+  }
+
+  /* 新闻列表：去符号，用细分隔线 */
+  ul.news { list-style: none; padding: 0; margin: 0; }
+  ul.news > li {
+    margin: 0; padding: 1.1em 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  ul.news > li:first-child { border-top: none; padding-top: .15em; }
+  ul.news > li > p { margin: 0; }
+
+  /* 来源 */
+  .src {
+    display: block; margin-top: .55em;
+    font-size: .76em; color: var(--muted); letter-spacing: .03em;
+  }
+  .src a {
+    color: var(--muted); border-bottom: 1px dotted rgba(128,128,128,.45);
+  }
+  .src a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* 归档 */
+  nav.archive {
+    margin-top: 3.4em; padding-top: 1.4em;
+    border-top: 1px solid var(--line);
+  }
+  nav.archive h2 { margin: 0 0 .9em; border: none; padding: 0; }
+  .arcrow {
+    display: flex; align-items: baseline; gap: 1em;
+    padding: .55em 0; border-bottom: 1px solid var(--line-soft);
+  }
+  .arcrow:last-child { border-bottom: none; }
+  .ym { color: var(--muted); font-size: .8em; white-space: nowrap; min-width: 6.6em; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4em; }
+  .chips a {
+    display: inline-block; min-width: 2em; text-align: center;
+    padding: .06em .35em; border-radius: 5px;
+    font-size: .86em; font-variant-numeric: tabular-nums;
+    color: var(--fg-soft); background: var(--pill); border-bottom: none;
+  }
+  .chips a:hover { color: #fff; background: var(--accent); }
+  .empty { color: var(--muted); font-size: .86em; }
+
+  nav.back { margin-top: 3.4em; font-size: .9em; }
+</style>
+</head>
+<body>
+<p class="stamp">2026-12-07 12:17 更新 · 北京时间</p>
+<h1>每日简报 · 2026-12-07</h1>
+<h2>一句话</h2>
+<p><strong>中东同一天出现两条线：以色列换总理、海湾航运挨打。</strong><br />
+内塔尼亚胡时代可能本周终结，而霍尔木兹方向的袭击已从威胁变成账单。</p>
+<hr />
+<h2>今日主线</h2>
+<h3>发生了什么</h3>
+<p>以色列反对派领导人<strong>加迪·艾森科特</strong>（Gadi Eisenkot）12 月 6 日告知总统赫尔佐格，他已组建 coalition，准备提交议会表决，若通过将成为以色列<strong>第 15 任总理</strong>，终结内塔尼亚胡的执政。议会本周投票。同一时段，沙特首都利雅得的<strong>费萨尔iah 大厦</strong>遭无人机袭击，也门胡塞武装认领；富查伊拉锚地附近一艘油轮被不明弹体击中，UKMTO 通报霍尔木兹海峡一艘 LNG 船被弹体命中。来源：<span class="src">来源：<a href="https://www.npr.org/2026/12/06/nx-s1-6065501/israels-gadi-eisenkot-announces-formation-of-government">NPR</a> · <a href="https://www.aljazeera.com/news/2026/12/7/israeli-opposition-leader-eisenkot-forms-a-government-whats-next">半岛</a> · <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQamM3LXhkNzdmem9GR1o0SFdzaDJ5bVg5WWZYUDV3UFNuaGg2YkcxSjB1bnBDb2ZfVE9jTzl2NjRodjNER2RvemNZRWVPcGVseDRHbDFrUmw5N2s2RjNadk5tMjBCWHRZVF9XamRmVTdFbXdtVW5mSnVISVlwekJoQmFNc3BTMXlIVVJPZndkWloxM29PaFV3MUhkTHZsNUlnT1E?oc=5">路透/Google News</a> · <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxQVkp6YUloV2poc0JUSW5KallveHFzMk5ZRS1TTkVPVThTbDdhaHJzSzliNnQ1ajdFWE9XQ0ZON0xUV0ZfdFFnWlpTd1FqYXRVRzEzMVAxME8wUnRTVDhxajJ6X25WZGdNelF4azVEdFE2dGVTLThkaDFoRmpMcmNjaC1wUXUxbHQ1bkFzcks3cFpsNksyUGNSRkJoNnFmaFlRUDZPMnFyZUx1WG4zVlVHMWtDcmZseGtCTGJlWVVPalo?oc=5">路透/Google News</a></span></p>
+<h3>为什么重要</h3>
+<blockquote class="soi"><p>▍推断：<strong>这两件事不是并列，是同一笔账的两面。</strong> 艾森科特能凑够票，靠的是把"内塔尼亚胡=无休止战争"做成选举卖点；而胡塞把打击面从红海扩到利雅得市区和霍尔木兹，恰恰证明"战争没结束"这个叙事还没过期。新政府上台后第一道考题不是巴勒斯坦，是能不能让沙特和海湾国家相信以色列不再需要美国替它兜底。海湾方向的保险费率、LNG 船绕行成本，会比任何一份联合政府纲领更早给出答案。</p>
+</blockquote>
+<h3>接下来看什么</h3>
+<ul>
+<li>以色列议会本周投票的具体票数与 coalition 名单，是否含极右翼政党</li>
+<li>富查伊拉与霍尔木兹被袭船只的船东国、船旗国与保险承保方</li>
+<li>沙特是否对胡塞袭击作出军事回应，还是压回谈判桌</li>
+<li>布伦特原油与 VLCC 波斯湾—远东航线运价的当日反应</li>
+</ul>
+<hr />
+<h2>国内</h2>
+<p><strong>① 东南某隧道火灾致 26 人死亡</strong></p>
+<p>国家媒体通报，一辆卡车在东南地区隧道内起火，引燃并困住其他车辆，一辆长途大巴上 <strong>26 名乘客</strong>死亡。具体省份、隧道名称与起火原因在现有条目中未载明。来源：<span class="src">来源：<a href="https://www.npr.org/2026/12/06/g-s1-157722/fire-breaks-out-in-chinese-traffic-tunnel-killing-26">NPR</a></span></p>
+<blockquote class="soq"><p>▍→ 隧道消防验收与危化品车辆通行时段会被重新翻查。</p>
+</blockquote>
+<hr />
+<p><strong>② 中央气象台四预警齐发，北京暴雪黄色</strong></p>
+<p><strong>寒潮、强对流、暴雪、大雾</strong>四类预警同时发布；北京升级暴雪黄色预警，交通部门称出动 <strong>3.8 万人次</strong>循环除雪保周一早高峰。有司机称两个半小时车程见到 <strong>30 多辆</strong>车事故。来源：<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE9qTWFDSnU5cDFJdWVxVnozTkZSWnlnUjQ3NWI1YnpoQXJFSGJfSFhOSVprV1JuS3NfS1pQdDdDVVRSUy1rYUR6WHVfUXdCWUV5TndiU2l1dlVpMm9Nc21LdmYtWk5qQ3hmcUpuWGo1MTJUTkw2S2M0VVJR?oc=5">国际在线/Google News</a> · <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1KT2ZlWFZkeFQzY3FNMm45bEhfQmUxNWMwSXF3UjlJcFZCQ0FvSVhyTzZmM2VyTFpxTDJKQnhhTGQxeWVCSkY5bGxPWkRiTFYzYmNfTnp1Q1J4akI1c3JHWkEzbm92OWUxaktodHRMTE4?oc=5">中华网/Google News</a></span></p>
+<blockquote class="soq"><p>▍→ 周一早高峰通行效率直接压到本周物流时效上。</p>
+</blockquote>
+<hr />
+<p><strong>③ 第十六届中国航展，多艘海军舰艇向公众开放</strong></p>
+<p>多艘海军舰艇在第十六届中国航展期间对公众开放，飞行表演同步进行。条目未给出举办城市、开放舰型与日期区间。来源：<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE41akhBMG45aWRmb1duNGk5cGkwODVacmJ3ZEI0bjNwQlhmN3R2RXVPR2Rwa3hOUTRleUdEVzNoT1hPSGg3M1FSSkZxNS16WE9wOFd1VHUxbENfc1ZTQmRSOHpTVW9QekstTXlISGsyTQ?oc=5">大武夷新闻网/Google News</a> · <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1VTFNvaUg5eGZobXFleFBfTzg5RXhmNzZxanJWbks0WFg5djZGR013bzZ0cTBlRWlxcWtfdTFWeWhEcjFGVzBTQzNVek5EeE4wVjh5bDMyUERfcE5vWVdIVGVBRlY3V0tXYXJJTFUyeWI2Y1BTTnlOeE01Y05wams?oc=5">新华网/Google News</a></span></p>
+<blockquote class="soq"><p>▍→ 舰艇开放日的预约名额，是观察公众国防关注度的低成本指标。</p>
+</blockquote>
+<hr />
+<p><strong>④ 中餐申遗成功，多地跟进"出海"叙事</strong></p>
+<p>中餐列入世界非遗后，吉林、厦门等地媒体连续报道地方菜系传承与"中餐出海"路径。条目均为地方媒体与行业口径，申遗主体与名录名称未在条目中核实。来源：<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxPUFBUTWNDNDlZcktzRUZ4dUp5MVloczU3ekVQeS1ySDVteWQ2Q1FwXzFsbHphRzVZaVJSbzdFMHdRYzlodElkQXRzVkdRVzdKZy1EU2wxZy04Njl3cy1zNUZVd0Z3emNycTZOTWx2WkEwOGRUbEpvcGNpOU5SbTVzV1BLNHdMcnl4?oc=5">搜狐/Google News</a></span></p>
+<blockquote class="soq"><p>▍→ 地方争的是非遗标签背后的预制菜与调味品出口通道。</p>
+</blockquote>
+<hr />
+<p><strong>⑤ 宪法宣传周：法院进火车站普法</strong></p>
+<p><strong>德惠市人民法院</strong>在宪法宣传周期间进入火车站开展普法活动。属地方司法宣传常规动作，条目未给出具体日期与规模。来源：<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE1uY3h4OFctUTNHYXFXbm5PU3pzZ2tkbVpVYndDUXZfTEdQUGxTWlB1d3hrTWh3UHdlQTlqcU9tRTFvZWVtdi1QR3pWTzBPaFY2S19uOUZnNzVMNGhETUZ0LQ?oc=5">澎湃/Google News</a></span></p>
+<blockquote class="soq"><p>▍→ 这类活动看的是覆盖人次台账，不是内容。</p>
+</blockquote>
+<hr />
+<h2>国际</h2>
+<p><strong>⑥ 艾森科特宣布组阁成功，议会本周表决</strong></p>
+<p>以色列反对派领导人<strong>加迪·艾森科特</strong>告知总统<strong>赫尔佐格</strong>已组建 coalition，准备提交议会，若通过将成为<strong>第 15 任总理</strong>，内塔尼亚胡的执政可能就此结束。多家独立媒体报道。来源：<span class="src">来源：<a href="https://www.npr.org/2026/12/06/nx-s1-6064107/israel-new-prime-minister-eisenkot">NPR</a> · <a href="https://www.bbc.co.uk/news/articles/c6z9d0gqe2pno?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxQdENRT3pKN2RXUmxlRzFHaDN4WUU4SDRLekhZWkhpWUM0bGVMeXUyZnp3c0xGNGwyLXBxMUNLZWV1UzFlQnRCTmN5LTBUT1VMdUREbXFvdnJUdFNIY2pKVjNKbElMcHRZUWNaMXl6QW05bEN2NVd2N3NDVUl1YlN5Ym42dHRPMUlWdFRtRlFaRkx5b2xaMWdRZWY5LUtCU1dHYUZCX3pyRm94aUdvZzFtazlEakQ?oc=5">AP/Google News</a></span></p>
+<blockquote class="soq"><p>▍→ 组阁名单里有没有极右翼，决定沙特是否愿意接电话。</p>
+</blockquote>
+<hr />
+<p><strong>⑦ 利雅得费萨尔iah 大厦遭无人机袭击</strong></p>
+<p>沙特首都利雅得标志性建筑<strong>费萨尔iah 大厦</strong>遭无人机袭击，也门胡塞武装认领。这是伊朗战事最新一条战线上的高曝光打击。来源：<span class="src">来源：<a href="https://www.npr.org/2026/12/06/g-s1-157736/skyscraper-saudi-arabia-capital-iran-backed-houthis">NPR</a> · <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQamM3LXhkNzdmem9GR1o0SFdzaDJ5bVg5WWZYUDV3UFNuaGg2YkcxSjB1bnBDb2ZfVE9jTzl2NjRodjNER2RvemNZRWVPcGVseDRHbDFrUmw5N2s2RjNadk5tMjBCWHRZVF9XamRmVTdFbXdtVW5mSnVISVlwekJoQmFNc3BTMXlIVVJPZndkWloxM29PaFV3MUhkTHZsNUlnT1E?oc=5">路透/Google News</a></span></p>
+<blockquote class="soq"><p>▍→ 沙特外资项目的政治风险溢价当天就会被重新报价。</p>
+</blockquote>
+<hr />
+<p><strong>⑧ 霍尔木兹与富查伊拉：油轮、LNG 船接连被击中</strong></p>
+<p>UKMTO 通报，富查伊拉锚地附近一艘油轮被不明弹体击中，霍尔木兹海峡一艘 <strong>LNG 船</strong>被弹体命中；另有报道称富查伊拉锚地发生多起爆炸、<strong>四艘油轮</strong>受损。来源：<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxQVkp6YUloV2poc0JUSW5KallveHFzMk5ZRS1TTkVPVThTbDdhaHJzSzliNnQ1ajdFWE9XQ0ZON0xUV0ZfdFFnWlpTd1FqYXRVRzEzMVAxME8wUnRTVDhxajJ6X25WZGdNelF4azVEdFE2dGVTLThkaDFoRmpMcmNjaC1wUXUxbHQ1bkFzcks3cFpsNksyUGNSRkJoNnFmaFlRUDZPMnFyZUx1WG4zVlVHMWtDcmZseGtCTGJlWVVPalo?oc=5">路透/Google News</a></span></p>
+<blockquote class="soq"><p>▍→ 波斯湾—远东航线运价与战争险费率，本周内见分晓。</p>
+</blockquote>
+<hr />
+<p><strong>⑨ 巴基斯坦矿场袭击：8 死含 3 名外国人，巴方指印度</strong></p>
+<p>俾路支省矿场遭袭，<strong>8 人死亡</strong>，含 3 名外国人，数十人被劫为人质；巴内政部长称使用大型汽车炸弹，指印度情报机构策划。<strong>巴里克</strong>已暂停 Reko Diq 铜金项目运营。来源：<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/c5n4e8rjner8o?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://www.aljazeera.com/news/2026/12/7/pakistan-says-huge-car-bomb-used-in-mine-attack-blames-india?traffic_source=rss">半岛</a> · <a href="https://www.npr.org/2026/12/06/g-s1-157719/pakistan-accuses-indian-spy-agency-of-orchestrating-deadly-mine-attack">NPR</a></span></p>
+<blockquote class="soq"><p>▍→ 中资在巴矿业项目的安保预算要重算。</p>
+</blockquote>
+<hr />
+<p><strong>⑩ 舒默宣布 2028 不竞选连任</strong></p>
+<p>即将出任参议院多数党领袖的<strong>查克·舒默</strong>表示 <strong>2028 年</strong>不再竞选连任，称"这是我交棒的地方"。他 <strong>1974 年</strong>首次当选。来源：<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/c804w3w6el56o?at_medium=RSS&amp;at_campaign=rss">BBC</a></span></p>
+<blockquote class="soq"><p>▍→ 纽约州参议员席位的接班人之争提前两年开跑。</p>
+</blockquote>
+<hr />
+<p><strong>⑪ 美军承认 F-16 被友军误击</strong></p>
+<p>美军确认一架 <strong>F-16</strong> 在霍尔木兹附近被另一架美军飞机误击，飞行员弹射后被无人艇救起。来源：<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/cje39dnq1lplo?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://www.aljazeera.com/video/newsfeed/2026/12/7/us-admits-f-16-shot-down-by-friendly-2?traffic_source=rss">半岛</a></span></p>
+<blockquote class="soq"><p>▍→ 高强度空域里的识别流程，会被写进下一版交战规则。</p>
+</blockquote>
+<hr />
+<h2>数据与日程</h2>
+<p><strong>⑫ 华尔街 23 小时交易在亚洲开跑</strong></p>
+<p>新的近乎全天候美股交易时段在亚洲金融枢纽上线，亚洲投资者可在本地工作时段交易美股。来源：<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/cm7025epy6n3o?at_medium=RSS&amp;at_campaign=rss">BBC</a></span></p>
+<blockquote class="soq"><p>▍→ 亚洲券商的夜盘系统与清算窗口要跟着改。</p>
+</blockquote>
+<hr />
+<p><strong>⑬ MH370 搜索重启，累计 60 天</strong></p>
+<p>马来西亚交通部证实，南印度洋指定海域搜索重启，累计搜寻时间 <strong>60 天</strong>，间歇进行。机上 <strong>239 人</strong>。来源：<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/cmz9d05ypvzqo?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://www.aljazeera.com/news/2026/12/7/search-for-missing-malaysia-airlines-flight-mh370-resumes?traffic_source=rss">半岛</a></span></p>
+<blockquote class="soq"><p>▍→ 承包方的作业船期，决定家属还要等几个季度。</p>
+</blockquote>
+<hr />
+<p><strong>⑭ 尼日利亚中部村庄袭击死亡升至 98</strong></p>
+<p>社区领袖称在不同地点又发现遗体，死亡人数升至 <strong>98 人</strong>。来源：<span class="src">来源：<a href="https://www.aljazeera.com/news/2026/12/7/death-toll-in-central-nigeria-village-attacks-rises-to-98?traffic_source=rss">半岛</a></span></p>
+<blockquote class="soq"><p>▍→ 地方治安真空与选举周期叠加，外资农业项目先撤。</p>
+</blockquote>
+<hr />
+<h2>两个判断</h2>
+<h3>判断一 · 往回看（因果）</h3>
+<blockquote class="soi"><p>▍推断：<strong>内塔尼亚胡倒台的时间点，是被海湾的爆炸声推出来的，不是被以色列选票推出来的。</strong> 过去两年他的执政合法性建立在"只有我能管住这场战争"上；当胡塞把无人机打进利雅得市区、把弹体打到霍尔木兹的 LNG 船上，这个卖点反噬了——战争没被管住，反而外溢到了美国最想保住的海湾油路。艾森科特真正凑够的不是议会票数，是"换人才能让海湾国家重新接电话"这个共识。各方在算的账很清楚：利雅得和华盛顿要的是一个能对伊朗战线收口的以色列政府，而不是一个继续扩大战线的。所以本周议会投票的关键不在票数，在 coalition 名单里有没有极右翼——有，海湾的钱就不会回来。</p>
+</blockquote>
+<h3>判断二 · 往前看（预测）</h3>
+<blockquote class="soi"><p>▍推断：<strong>如果霍尔木兹方向的袭击是真升级而非一次性事件，那么在 2026 年 12 月 31 日之前，应该看到波斯湾—远东 VLCC 运价指数或战争险附加费出现可查的跳涨，并且至少一家亚洲炼厂公开确认调整原油到港排期。</strong> 若到月底只有外交谴责、运价与保险费率纹丝不动，说明这几起命中是低烈度骚扰而非航道封锁，市场定价会迅速回吐。检验点很硬：看运价，不看声明。</p>
+</blockquote>
+<hr />
+<h2>纠偏</h2>
+<ul>
+<li>条目 [56] 隧道火灾仅称"东南地区"，省份、隧道名、起火原因均未载明，本简报未作任何地点推断。</li>
+<li>条目 [70] 中餐"申遗成功"仅见地方媒体与行业口径，申遗主体、名录名称、通过时间未核实，卡在未读原文。</li>
+<li>条目 [74] 关于台海压力的报道为转述性标题聚合，未取得原文，本期未采用为事实。</li>
+<li>条目 [21][24] 涉及黄仁勋与情报关联的指控，均属美方官员与媒体口径，无独立核实，本期未列入国际栏。</li>
+</ul>
+<hr />
+<h2>本期未覆盖</h2>
+<ul>
+<li><strong>黄仁勋国会质询与英伟达地缘政治处境</strong>：条目密集（[1][24]–[29]），但多为评论与专栏，事实内核（听证会具体问答、CIA 局长表述原文）未取得，不敢写。</li>
+<li><strong>中国 AI 相关网络攻击指控</strong>：仅有美方官员与媒体单一方向口径，无中方回应原文，事实链不完整。</li>
+<li><strong>美国对委内瑞拉船只打击累计死亡逾 250 人</strong>：数字来自单一报道，统计口径（时间起算、是否含失踪）不明。</li>
+<li><strong>乌克兰军方称战损下降 25%</strong>：为乌方单方口径，无独立核实。</li>
+<li><strong>黎巴嫩贝鲁特机场路抗议与真主党撤退</strong>：事件仍在演进，缺时间线与伤亡数据。</li>
+</ul><nav class="back"><a href="../index.html">← 返回最新一期</a></nav>
+</body>
+</html>
