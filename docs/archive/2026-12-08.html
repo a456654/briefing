@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>每日简报 · 2026-12-08</title>
+<style>
+  :root {
+    --fg:#000000; --fg-soft:#141414; --bg:#ffffff; --muted:#5c5c60;
+    --line:#dcdcdf; --line-soft:#ededf0; --accent:#b3352b; --pill:rgba(120,120,128,.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg:#e9e9eb; --fg-soft:#c6c6ca; --bg:#111112; --muted:#8e8e93;
+      --line:#26262a; --line-soft:#1d1d20; --accent:#e37a6e; --pill:rgba(150,150,160,.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; padding: 26px 20px 76px; max-width: 720px;
+    background: var(--bg); color: var(--fg);
+    font: 16.5px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; padding: 22px 16px 64px; }
+  }
+  h1 {
+    font-size: 1.5em; font-weight: 700; line-height: 1.32;
+    letter-spacing: -.015em; margin: 0 0 .12em;
+  }
+  h2 {
+    position: relative;
+    font-size: .95em; font-weight: 650; letter-spacing: .1em; color: var(--fg-soft);
+    margin: 2.8em 0 1.05em; padding: 0 0 .5em .8em;
+    border-bottom: 1px solid var(--line);
+  }
+  h2::before {
+    content: ""; position: absolute; left: 0; top: .16em; bottom: .62em;
+    width: 3px; border-radius: 2px; background: var(--accent); opacity: .55;
+  }
+  h3 { font-size: 1.02em; font-weight: 650; margin: 1.7em 0 .55em; }
+  p { margin: 1.05em 0; }
+  li { margin: .55em 0; }
+  strong { font-weight: 650; }
+  a {
+    color: var(--accent); text-decoration: none;
+    border-bottom: 1px solid rgba(128,128,128,.34);
+  }
+  a:hover { border-bottom-color: var(--accent); }
+  blockquote {
+    margin: 1.2em 0; padding: .7em 1em; color: var(--fg-soft);
+    border-left: 3px solid var(--line); font-size: .95em;
+  }
+  /* 「> ▍→ 后果句」：黑色正文 + 红色竖线，从事实里跳出来 */
+  blockquote.soq {
+    margin: .85em 0 .2em; padding: .3em 0 .3em .95em;
+    border-left: 3px solid var(--accent);
+    color: var(--fg); font-size: .96em; line-height: 1.75; font-weight: 500;
+  }
+  blockquote.soq p { margin: .15em 0; }
+  /* 「> ▍推断」：整段推断，用不同底色再区分一层 */
+  blockquote.soi {
+    margin: .9em 0; padding: .85em 1em;
+    border-left: 3px solid #6b6b70; background: rgba(120,120,128,.07);
+    color: var(--fg); font-size: .96em; line-height: 1.78;
+  }
+  blockquote.soi p { margin: .3em 0; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
+  code {
+    background: var(--pill); padding: .12em .4em;
+    border-radius: 4px; font-size: .88em;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .9em; margin: 1.2em 0; }
+  th, td { border: 1px solid var(--line); padding: .5em .65em; text-align: left; vertical-align: top; }
+
+  /* 顶部时间戳 */
+  .stamp {
+    color: var(--muted); font-size: .78em; letter-spacing: .03em;
+    margin: 0 0 1.5em; display: flex; align-items: center; gap: .5em;
+  }
+  .stamp::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex: none;
+  }
+
+  /* 可信度标签 */
+  .tag {
+    display: inline-block; font-size: .75em; font-weight: 500; line-height: 1.6;
+    padding: .06em .5em; border-radius: 4px; margin-right: .45em;
+    vertical-align: .1em; white-space: nowrap;
+    background: var(--pill); color: var(--muted);
+  }
+  .tag.ev  { color: #2f7d4f; background: rgba(47,125,79,.13); }
+  .tag.off { color: #3a6ea5; background: rgba(58,110,165,.13); }
+  .tag.chk { color: #96660f; background: rgba(150,102,15,.15); }
+  @media (prefers-color-scheme: dark) {
+    .tag.ev  { color: #79d3a2; background: rgba(121,211,162,.15); }
+    .tag.off { color: #8dbdee; background: rgba(141,189,238,.15); }
+    .tag.chk { color: #e2b562; background: rgba(226,181,98,.16); }
+  }
+
+  /* 「→」后果句 */
+  .so {
+    display: block; margin: .55em 0 .15em; padding: .1em 0 .1em .8em;
+    border-left: 2px solid var(--accent);
+    color: var(--fg-soft); font-size: .95em; line-height: 1.7;
+  }
+
+  /* 新闻列表：去符号，用细分隔线 */
+  ul.news { list-style: none; padding: 0; margin: 0; }
+  ul.news > li {
+    margin: 0; padding: 1.1em 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  ul.news > li:first-child { border-top: none; padding-top: .15em; }
+  ul.news > li > p { margin: 0; }
+
+  /* 来源 */
+  .src {
+    display: block; margin-top: .55em;
+    font-size: .76em; color: var(--muted); letter-spacing: .03em;
+  }
+  .src a {
+    color: var(--muted); border-bottom: 1px dotted rgba(128,128,128,.45);
+  }
+  .src a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* 归档 */
+  nav.archive {
+    margin-top: 3.4em; padding-top: 1.4em;
+    border-top: 1px solid var(--line);
+  }
+  nav.archive h2 { margin: 0 0 .9em; border: none; padding: 0; }
+  .arcrow {
+    display: flex; align-items: baseline; gap: 1em;
+    padding: .55em 0; border-bottom: 1px solid var(--line-soft);
+  }
+  .arcrow:last-child { border-bottom: none; }
+  .ym { color: var(--muted); font-size: .8em; white-space: nowrap; min-width: 6.6em; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4em; }
+  .chips a {
+    display: inline-block; min-width: 2em; text-align: center;
+    padding: .06em .35em; border-radius: 5px;
+    font-size: .86em; font-variant-numeric: tabular-nums;
+    color: var(--fg-soft); background: var(--pill); border-bottom: none;
+  }
+  .chips a:hover { color: #fff; background: var(--accent); }
+  .empty { color: var(--muted); font-size: .86em; }
+
+  nav.back { margin-top: 3.4em; font-size: .9em; }
+</style>
+</head>
+<body>
+<p class="stamp">2026-12-08 16:15 更新 · 北京时间</p>
+<h1>每日简报 · 2026-12-08</h1>
+<h2>一句话</h2>
+<p><strong>英伟达的黄仁勋同时被国会、税务调查和出口管制绕道三条线缠住，芯片地缘博弈从"卡中国"变成"卡自己人"。</strong><br />
+同一天，特朗普参观台积电菲尼克斯厂，说明美方真正焦虑的是产能不在本土。</p>
+<h2>今日主线</h2>
+<h3>发生了什么</h3>
+<p>英伟达总法律顾问 <strong>蒂姆·泰特</strong> 在国会作证，证词多处与 <strong>黄仁勋</strong> 此前说法矛盾，并首次解释公司为何对芯片出口管制"不过度担忧"。同期《纽约时报》调查称，<strong>东南亚</strong>数十家大型数据中心正为中国科技企业提供算力，不受美国出口管制限制，许多项目有美国资本参与。另据报道，黄仁勋财富飙升后转向更难察觉的避税手法。特朗普则因在黄仁勋事件上的立场在华盛顿陷入两党孤立。<span class="src">来源：<a href="https://cn.nytimes.com/technology/20261208/tim-teter-nvidia-lawyer-testimony/?utm_source=RSS">纽约时报</a> · <a href="https://www.bbc.co.uk/news/articles/cqpv9xw7dg8zo?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://cn.nytimes.com/business/20261208/nvidia-chips-wall-street-china-southeast-asia/?utm_source=RSS">纽约时报</a> · <a href="https://cn.nytimes.com/business/20261208/jensen-huang-nvidia-taxes/?utm_source=RSS">纽约时报</a> · <a href="https://cn.nytimes.com/usa/20261208/for-trump-bipartisan-eruption-over-huang-underscores-painful-new-reality/?utm_source=RSS">纽约时报</a></span></p>
+<h3>为什么重要</h3>
+<blockquote class="soi"><p>▍推断：<strong>出口管制的实际边界不在海关，在算力转售链。</strong> 只要东南亚数据中心合法持有芯片、再以云服务形式卖给中国客户，管制就只约束了硬件流向，没约束算力流向。国会追问泰特，问的其实是"你们知不知道这条缝有多大"。</p>
+</blockquote>
+<h3>接下来看什么</h3>
+<ul>
+<li>参议院是否就"云算力出口"提出新立法文本</li>
+<li>英伟达是否披露东南亚客户名单或收入占比</li>
+<li>台积电菲尼克斯厂产能爬坡时间表是否被政治化</li>
+</ul>
+<hr />
+<h2>国内</h2>
+<p><strong>① 天问二号首次小行星采样成功</strong></p>
+<p>中国航天局称首次尝试即成功获取样本，相机拍到小行星崎岖表面。中国成为继<strong>日本、美国</strong>后第三个做到这一点的国家。<span class="src">来源：<a href="https://cn.nytimes.com/science/20261208/china-asteroid-sample-tianwen/?utm_source=RSS">纽约时报</a></span></p>
+<blockquote class="soq"><p>▍→ 深空采样能力可复用，下一步看样本返回舱时间表。</p>
+</blockquote>
+<hr />
+<p><strong>② 东南某隧道火灾致 26 人死亡</strong></p>
+<p>据中国官方媒体，一辆卡车在隧道内起火，困住其他车辆，一辆长途大巴上 <strong>26 名</strong>乘客死亡。隧道名、省份、起火原因均未在条目中给出，<strong>未核实</strong>。<span class="src">来源：<a href="https://www.npr.org/2026/12/06/g-s1-157722/fire-breaks-out-in-chinese-traffic-tunnel-killing-26">NPR</a></span></p>
+<blockquote class="soq"><p>▍→ 长隧道消防分区与逃生通道标准会被重新检视。</p>
+</blockquote>
+<hr />
+<p><strong>③ 中东部暴雪，中央气象台续发蓝色预警</strong></p>
+<p><strong>12 月 8 日 06 时</strong>中央气象台继续发布暴雪蓝色预警，陕西、湖北、河南等地有强降雪，江南华南降温明显，寒潮黄色预警称吉林、江西等 4 省局地降温可达 <strong>18℃</strong> 以上。北京 <strong>12 月 7 日</strong>称全市无道路因暴雪中断。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE96ZnU3NHJxM3k3Z2J1cGY1SEFjVDd6VFkteFZGMFdMa1MwM0JrQ2lSeXF5d0RxT2pDdXFqMVVxb1p5TUJhSGRqdU5aZndkUGpnclRZM0lHR0wzbDlXZzV6UUo2ZmEyWTlS?oc=5">中国新闻网</a> · <a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE0waThKcHZEdVVoUkNCcXBFNm5hRHhLTE5hVGZkbEM5dE45elhla1hxZTJtYnktV3dBdUl5ZFlrLXh4NXN1ZkxZU0pSdUtlV1ZwNUU1Z2FyNlB2bFg4RHNTTHZsWEk?oc=5">北京市政府</a></span></p>
+<blockquote class="soq"><p>▍→ 跨省公路货运时效本周先受损，菜价滞后一周反应。</p>
+</blockquote>
+<hr />
+<p><strong>④ 外交部就 AI 治理表态：坚持向上向善</strong></p>
+<p>针对 Anthropic 公司 CEO 称不支持美国单方面暂停 AI 开发，外交部回应称 AI 技术发展要坚持向上向善、造福人类，治理需践行真正的多边主义，支持建立全球治理框架。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE9tczlCWktOeWxfT09XTkRBRmwxakhLYmI3a2paR1pILWUyTlQ1dUJXeUFXZlJPOThKcTFxR2JEWDIyaTA0U1NBUGw3V3k1Q3R6Ty1BcXlWRGo3c2N1WFZtUHJ2aFVrMlZ4WHRpYUY5UThPNFBvY2R1ZklnSTYtcXc?oc=5">新华网</a></span></p>
+<blockquote class="soq"><p>▍→ 中方把自己放在"多边框架"一侧，为反对单边算力管制留位置。</p>
+</blockquote>
+<hr />
+<p><strong>⑤ 中餐申遗成功</strong></p>
+<p>多家中文媒体报道中餐入选非遗名录，同期上海年入境游客突破<strong>千万</strong>。具体名录名称与评定机构在条目中未列明，<strong>未核实</strong>。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE5nQ0VJN1FoMEp3Z1cteUI5X2piRHhwc1ZLZHNXUUJydFBFS0VyR2lJWFlCcWt1STZ6Zl90Q2pVeXZsQTFVVnYwZHBtMW5jVkdEQjBfcFJRVHVmTjZ2TjBQNw?oc=5">澎湃</a></span></p>
+<blockquote class="soq"><p>▍→ 餐饮出海叙事多一张牌，但落地看的是签证与供应链。</p>
+</blockquote>
+<hr />
+<h2>国际</h2>
+<p><strong>⑥ 以色列艾森科特宣布组建政府</strong></p>
+<p><strong>加迪·艾森科特</strong>告知总统赫尔佐格已凑够 coalition，准备寻求议会批准，将成以色列第 <strong>15</strong> 任总理。<span class="src">来源：<a href="https://www.npr.org/2026/12/06/nx-s1-6065501/israel-gadi-eisenkot-announces-formation-of-government">NPR</a> · <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxPMkk3c3YxR2tDb3pfcmc1T214MjRETzVXa3pSbVZnckRuSVBpM3FmLUdVYmdlUDJxT0RUYWNqejQxampORU1hRE5DTVQ2dnBzT1R2RTJUdFRQcTFOUGNpSmxVNGFmdExEcU83aEU5ZDVPeUhRUUlXbTd5cXFCb2R2Uy1YZmFmbk1TQXQ3UnBtZHBlZElRRkxkN05McjJNUmhzWmxRWV9XdUVLTWVJZTlmUUEwREZpWU9QXzZ1OUJkTmo?oc=5">路透</a></span></p>
+<blockquote class="soq"><p>▍→ 组阁成功与否看议会票数，定居者暴力是第一个压力测试。</p>
+</blockquote>
+<hr />
+<p><strong>⑦ 英国 2027 年 5 月起禁 16 岁以下用社媒</strong></p>
+<p>禁令将于 <strong>2027 年 5 月</strong>生效，可能覆盖约 <strong>150</strong> 项在线服务。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxQYVFQRkt1a2pzSzR4NnducFdtekdaUXg4b0o0TGZfclAySlA4Zjl4Y2NiZy1FOEJSNW1XV21lTS1ocFNHSnRiQTgtQWpjbkdYeEVXUjJKUU1YRkoyVTNoR3RuTzE3Ny1XUmd5WHBTU0p2TEVMdTdtbk9lVTYxbFpHbHNqQnZnbG1BOVdWQl9ocnFlZDdGX3Rpak9yU2xLNmR0Zk9STFI4b3BTaWdmY1FxN0lhVUM1ZVdFanc?oc=5">路透</a> · <a href="https://www.bbc.co.uk/news/articles/c9gkl0ekemjko?at_medium=RSS&amp;at_campaign=rss">BBC</a></span></p>
+<blockquote class="soq"><p>▍→ 年龄验证供应商先受益，平台合规成本前置到 2027 上半年。</p>
+</blockquote>
+<hr />
+<p><strong>⑧ 德国 AfD 或将首次执掌一个州</strong></p>
+<p><strong>乌尔里希·西格蒙德</strong>预计本周成为首位 AfD 州长（萨安州），移民、教会等团体正组织反对。<span class="src">来源：<a href="https://www.npr.org/2026/12/07/g-s1-156830/germany-afd-saxony-anhalt-ulrich-siegmund">NPR</a> · <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZks0b3JXOUY4QzZyMHNfZTB2RTBiQlBnWHA1dDBzeVVjT2NINHVzWkdaNmYtdnN0VnBSd0lrb3hTclZsYlkxR0xvWVlEdHdqalRjWDhJTTZXRTg4bjlnRjhkYnNFN0FXV1J5aGZLdkR0bUZPQTJPLXV4ejBpektGb1B2RExCWjBHcEpha19kdjhWX2hRTlo4Q2ludUFxS2tkaGtUX2ZXX1I?oc=5">AP</a></span></p>
+<blockquote class="soq"><p>▍→ 州级执政是联邦化的跳板，2029 联邦选举的坐标要重画。</p>
+</blockquote>
+<hr />
+<p><strong>⑨ 美国若政府停摆，五角大楼拟撤欧驻军、停乌援助</strong></p>
+<p>报道称此举意在施压两党在 <strong>12 月 11 日</strong>预算截止前达成协议。<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/cmn503dlkgezo?at_medium=RSS&amp;at_campaign=rss">BBC</a></span></p>
+<blockquote class="soq"><p>▍→ 把驻军当预算筹码，欧洲防务自主的账单会提前到期。</p>
+</blockquote>
+<hr />
+<p><strong>⑩ 英国再向乌克兰提供"风暴阴影"导弹</strong></p>
+<p>泽连斯基访英期间，英方确认追加远程导弹。数量与射程未披露。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/c35y18nqly8zo/trad?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxOdWx4b1VQejNEVFEtWHNCSVhNMTJ6bHh3YkdwSXhrbUFqNFVBQ1RXZE1GZUFodEJNaFdjSXZPQzllZ1M5QkdkSFZHVW85WmY0MXcwVkI1b2M2QmxibFB5M1RyRTRXeWFacXMweEpiSjJOVEkyeVRWUjVaYmNnbkhXQkpmdW9RQmlRQ19Oel9pZGptdHMxdEJKQTNiYWdyOUEybmJSRWJMUFA0UWcxVG9Za2UydGc1VmFRdVdmeS1GNHNZeVFJ?oc=5">NBC</a></span></p>
+<blockquote class="soq"><p>▍→ 远程打击授权范围，比导弹数量更值得盯。</p>
+</blockquote>
+<hr />
+<p><strong>⑪ 澳洲华人涉替中国国安监视许智峯被捕</strong></p>
+<p>澳警方起诉一名 <strong>40 岁</strong>华人会计师"蓄意外国干预"等罪名，其涉嫌雇用私家侦探搜集在澳港人活动人士资料。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/cwe8545v8r16o/trad?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxNQzFhVUh5Y3hSZ0R6dnJlaF80VHpaWHRRVmpCb1FqU3JrQ0ZtbTBtU2dmTXNWOWdTRFl3QUMwalZKZVVLY1d1WW00cXE4QnlhbHo5eGFzSlFXYjA0MGFaNEpQOGplbUFEaGxVdWdocEtnUWJ1WGVyNG5sZHZpYVJqUGpGa1BsRVRrTFVsOHQtWXoxTEF2MEE?oc=5">路透</a></span></p>
+<blockquote class="soq"><p>▍→ 澳洲外国干预法进入判例期，华人社团合规成本上升。</p>
+</blockquote>
+<hr />
+<h2>数据与日程</h2>
+<p><strong>⑫ 12 月 11 日：美国预算截止日</strong></p>
+<p>若未达成协议，五角大楼准备撤欧驻军并停乌援助。<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/cmn503dlkgezo?at_medium=RSS&amp;at_campaign=rss">BBC</a></span></p>
+<blockquote class="soq"><p>▍→ 三天内看两党是否抛出短期拨款案。</p>
+</blockquote>
+<hr />
+<p><strong>⑬ 26 人：中国东南隧道火灾死亡数</strong></p>
+<p>官方媒体口径，隧道位置与起火原因未公布。<span class="src">来源：<a href="https://www.npr.org/2026/12/06/g-s1-157722/fire-breaks-out-in-chinese-traffic-tunnel-killing-26">NPR</a></span></p>
+<blockquote class="soq"><p>▍→ 后续看是否公布调查组与责任单位。</p>
+</blockquote>
+<hr />
+<p><strong>⑭ 2027 年 5 月：英国未成年人社媒禁令生效</strong></p>
+<p>可能覆盖约 <strong>150</strong> 项服务。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxQYVFQRkt1a2pzSzR4NnducFdtekdaUXg4b0o0TGZfclAySlA4Zjl4Y2NiZy1FOEJSNW1XV21lTS1ocFNHSnRiQTgtQWpjbkdYeEVXUjJKUU1YRkoyVTNoR3RuTzE3Ny1XUmd5WHBTU0p2TEVMdTdtbk9lVTYxbFpHbHNqQnZnbG1BOVdWQl9ocnFlZDdGX3Rpak9yU2xLNmR0Zk9STFI4b3BTaWdmY1FxN0lhVUM1ZVdFanc?oc=5">路透</a></span></p>
+<blockquote class="soq"><p>▍→ 平台需在生效前完成年龄验证改造。</p>
+</blockquote>
+<hr />
+<h2>两个判断</h2>
+<h3>判断一 · 往回看（因果）</h3>
+<blockquote class="soi"><p>▍推断：<strong>黄仁勋的麻烦不是婚外情，是"出口管制没管住算力"这件事被摆到台面上。</strong> 泰特在国会说公司"从不过度担忧"出口管制，这句话在听证室里等于承认：硬件卖到哪里受管，算力卖到哪里不受管。东南亚数据中心这条链，美国资本出钱、英伟达出芯片、中国客户买云服务，三方都合规，管制却失效。国会真正要的不是泰特解释黄仁勋的私事，是要一个能写进法案的"算力出口"定义。特朗普在这件事上被两党同时施压，说明连他的盟友也不愿替英伟达背书——因为背书等于替这条缝背书。</p>
+</blockquote>
+<h3>判断二 · 往前看（预测）</h3>
+<blockquote class="soi"><p>▍推断：<strong>如果国会真把"云算力出口"当立法对象，那么在 2027 年 3 月 31 日前，应该看到至少一份带具体定义（算力规模阈值、最终用户申报）的参议院法案文本被正式提出。</strong> 若到期只有听证会记录和媒体追问、没有条文，说明这轮质询是选举姿态而非立法准备，东南亚数据中心这条链会继续按现状跑。</p>
+</blockquote>
+<h2>纠偏</h2>
+<ul>
+<li>条目 59（隧道火灾）只给出"东南某隧道"和死亡人数，省份、隧道名、起火原因均缺，<strong>未核实</strong>，已按最低限度写入。</li>
+<li>条目 70（中餐申遗）多家中文媒体转述，但名录名称与评定机构未在条目中出现，<strong>未核实</strong>，只写"申遗成功"这一层。</li>
+<li>条目 2（台湾"洋流"造神争议）为评论性报道，无硬信息，未收入。</li>
+</ul>
+<h2>本期未覆盖</h2>
+<ul>
+<li><strong>美军高官称中国测试天基武器</strong>（条目 29）：只有美方单方说法，中方无回应，无法交叉核实，不敢写。</li>
+<li><strong>美方称中国借 AI 攻击多个美国机构</strong>（条目 30）：信源为"美国官员、西方安全公司和法庭文件"，匿名为主，未读原文。</li>
+<li><strong>黄乐丈夫康伟被中国警方拘捕</strong>（条目 28）：知情人士说法，中方未通报，<strong>未核实</strong>。</li>
+<li><strong>巴基斯坦空袭阿富汗致 3 名士兵死亡</strong>（条目 31）：喀布尔单方声明，巴方无回应。</li>
+<li><strong>印尼巴布亚骚乱后撤离 3600 人、死亡超 60</strong>（条目 32）：数字口径不明，未说明统计区间。</li>
+</ul><nav class="back"><a href="../index.html">← 返回最新一期</a></nav>
+</body>
+</html>
