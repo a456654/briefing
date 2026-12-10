@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>每日简报 · 2026-12-10</title>
+<style>
+  :root {
+    --fg:#000000; --fg-soft:#141414; --bg:#ffffff; --muted:#5c5c60;
+    --line:#dcdcdf; --line-soft:#ededf0; --accent:#b3352b; --pill:rgba(120,120,128,.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg:#e9e9eb; --fg-soft:#c6c6ca; --bg:#111112; --muted:#8e8e93;
+      --line:#26262a; --line-soft:#1d1d20; --accent:#e37a6e; --pill:rgba(150,150,160,.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; padding: 26px 20px 76px; max-width: 720px;
+    background: var(--bg); color: var(--fg);
+    font: 16.5px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; padding: 22px 16px 64px; }
+  }
+  h1 {
+    font-size: 1.5em; font-weight: 700; line-height: 1.32;
+    letter-spacing: -.015em; margin: 0 0 .12em;
+  }
+  h2 {
+    position: relative;
+    font-size: .95em; font-weight: 650; letter-spacing: .1em; color: var(--fg-soft);
+    margin: 2.8em 0 1.05em; padding: 0 0 .5em .8em;
+    border-bottom: 1px solid var(--line);
+  }
+  h2::before {
+    content: ""; position: absolute; left: 0; top: .16em; bottom: .62em;
+    width: 3px; border-radius: 2px; background: var(--accent); opacity: .55;
+  }
+  h3 { font-size: 1.02em; font-weight: 650; margin: 1.7em 0 .55em; }
+  p { margin: 1.05em 0; }
+  li { margin: .55em 0; }
+  strong { font-weight: 650; }
+  a {
+    color: var(--accent); text-decoration: none;
+    border-bottom: 1px solid rgba(128,128,128,.34);
+  }
+  a:hover { border-bottom-color: var(--accent); }
+  blockquote {
+    margin: 1.2em 0; padding: .7em 1em; color: var(--fg-soft);
+    border-left: 3px solid var(--line); font-size: .95em;
+  }
+  /* 「> ▍→ 后果句」：黑色正文 + 红色竖线，从事实里跳出来 */
+  blockquote.soq {
+    margin: .85em 0 .2em; padding: .3em 0 .3em .95em;
+    border-left: 3px solid var(--accent);
+    color: var(--fg); font-size: .96em; line-height: 1.75; font-weight: 500;
+  }
+  blockquote.soq p { margin: .15em 0; }
+  /* 「> ▍推断」：整段推断，用不同底色再区分一层 */
+  blockquote.soi {
+    margin: .9em 0; padding: .85em 1em;
+    border-left: 3px solid #6b6b70; background: rgba(120,120,128,.07);
+    color: var(--fg); font-size: .96em; line-height: 1.78;
+  }
+  blockquote.soi p { margin: .3em 0; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
+  code {
+    background: var(--pill); padding: .12em .4em;
+    border-radius: 4px; font-size: .88em;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .9em; margin: 1.2em 0; }
+  th, td { border: 1px solid var(--line); padding: .5em .65em; text-align: left; vertical-align: top; }
+
+  /* 顶部时间戳 */
+  .stamp {
+    color: var(--muted); font-size: .78em; letter-spacing: .03em;
+    margin: 0 0 1.5em; display: flex; align-items: center; gap: .5em;
+  }
+  .stamp::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex: none;
+  }
+
+  /* 可信度标签 */
+  .tag {
+    display: inline-block; font-size: .75em; font-weight: 500; line-height: 1.6;
+    padding: .06em .5em; border-radius: 4px; margin-right: .45em;
+    vertical-align: .1em; white-space: nowrap;
+    background: var(--pill); color: var(--muted);
+  }
+  .tag.ev  { color: #2f7d4f; background: rgba(47,125,79,.13); }
+  .tag.off { color: #3a6ea5; background: rgba(58,110,165,.13); }
+  .tag.chk { color: #96660f; background: rgba(150,102,15,.15); }
+  @media (prefers-color-scheme: dark) {
+    .tag.ev  { color: #79d3a2; background: rgba(121,211,162,.15); }
+    .tag.off { color: #8dbdee; background: rgba(141,189,238,.15); }
+    .tag.chk { color: #e2b562; background: rgba(226,181,98,.16); }
+  }
+
+  /* 「→」后果句 */
+  .so {
+    display: block; margin: .55em 0 .15em; padding: .1em 0 .1em .8em;
+    border-left: 2px solid var(--accent);
+    color: var(--fg-soft); font-size: .95em; line-height: 1.7;
+  }
+
+  /* 新闻列表：去符号，用细分隔线 */
+  ul.news { list-style: none; padding: 0; margin: 0; }
+  ul.news > li {
+    margin: 0; padding: 1.1em 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  ul.news > li:first-child { border-top: none; padding-top: .15em; }
+  ul.news > li > p { margin: 0; }
+
+  /* 来源 */
+  .src {
+    display: block; margin-top: .55em;
+    font-size: .76em; color: var(--muted); letter-spacing: .03em;
+  }
+  .src a {
+    color: var(--muted); border-bottom: 1px dotted rgba(128,128,128,.45);
+  }
+  .src a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* 归档 */
+  nav.archive {
+    margin-top: 3.4em; padding-top: 1.4em;
+    border-top: 1px solid var(--line);
+  }
+  nav.archive h2 { margin: 0 0 .9em; border: none; padding: 0; }
+  .arcrow {
+    display: flex; align-items: baseline; gap: 1em;
+    padding: .55em 0; border-bottom: 1px solid var(--line-soft);
+  }
+  .arcrow:last-child { border-bottom: none; }
+  .ym { color: var(--muted); font-size: .8em; white-space: nowrap; min-width: 6.6em; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4em; }
+  .chips a {
+    display: inline-block; min-width: 2em; text-align: center;
+    padding: .06em .35em; border-radius: 5px;
+    font-size: .86em; font-variant-numeric: tabular-nums;
+    color: var(--fg-soft); background: var(--pill); border-bottom: none;
+  }
+  .chips a:hover { color: #fff; background: var(--accent); }
+  .empty { color: var(--muted); font-size: .86em; }
+
+  nav.back { margin-top: 3.4em; font-size: .9em; }
+</style>
+</head>
+<body>
+<p class="stamp">2026-12-10 19:18 更新 · 北京时间</p>
+<h1>每日简报 · 2026-12-10</h1>
+<h2>一句话</h2>
+<p><strong>英伟达把CEO年薪砍到1美元，同时自陈"前所未有的风险"——芯片出口管制的成本，正从政治口号变成公司财报里的具体科目。</strong><br />
+同一天，美国众议院通过禁止中国汽车在美销售的法案，两条线指向同一个方向：中美技术脱钩进入"立法化"阶段。</p>
+<h2>今日主线</h2>
+<h3>发生了什么</h3>
+<p><strong>英伟达</strong>在最新披露文件中以前所未有的措辞列举公司面临的一系列新风险，包括股价波动、国际销售与运营可能损害业务、近期动荡可能打击员工士气和投资者信心。同日，公司将CEO<strong>黄仁勋</strong>年薪降至<strong>1美元</strong>，取消其奖金与新股票奖励至<strong>2028年</strong>，其他高管薪酬照常。背景是公司因在美国国家安全及芯片走私事件中的角色面临日益严厉审查，美国已起诉一名中国高管，指其协助<strong>Megaspeed</strong>将英伟达技术转运至中国。国务卿<strong>鲁比奥</strong>同日承认，国务院、白宫国安会与商务部在如何限制先进芯片出口、如何看待英伟达丑闻上存在分歧。<span class="src">来源：<a href="https://cn.nytimes.com/business/20261210/nvidia-risks-business-filing/?utm_source=RSS">纽约时报中文网</a> · <a href="https://www.aljazeera.com/news/2026/12/10/nvidia-cuts-jensen-huangs-salary-to-1-how-will-he-get-by?traffic_source=rss">半岛电视台</a> · <a href="https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://www.npr.org/2026/12/09/g-s1-158286/up-first-newsletter-megaspeed-nvidia-third-country-removals-fed-rates-alexandria-ocasio-cortez">NPR</a> · <a href="https://cn.nytimes.com/usa/20261210/rubio-chip-exports-nvidia-scandal/?utm_source=RSS">纽约时报中文网</a></span></p>
+<h3>为什么重要</h3>
+<blockquote class="soi"><p>▍推断：<strong>1美元年薪不是薪酬新闻，是责任切割。</strong> 把CEO个人报酬与公司风险敞口脱钩，等于在监管和诉讼到来前，先把"个人获利"这一追责抓手拿掉。真正值得看的是那份风险披露——一家公司主动写下"国际销售可能损害业务"，通常意味着它已预判出口许可会进一步收紧，且不打算公开对抗。</p>
+</blockquote>
+<h3>接下来看什么</h3>
+<ul>
+<li>参议院是否跟进众议院的中国汽车禁令法案，以及特朗普是否签署</li>
+<li>商务部对英伟达出口许可的具体调整，是否涉及特供型号</li>
+<li>Megaspeed案起诉书是否点名更多中转地</li>
+<li>英伟达下一季财报中"国际销售"科目的口径变化</li>
+</ul>
+<hr />
+<h2>国内</h2>
+<p><strong>① 崇太长江隧道全隧贯通</strong></p>
+<p>沪渝蓉高铁<strong>崇太长江隧道</strong>全线贯通，"南隧北桥"方案实现时速<strong>350公里</strong>高铁过江不减速，未来穿越长江约<strong>2分钟</strong>。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE5CTy1XbVE0YTh6Q05SaGF0Ymw3bHFFMnA2VlZsTTdWLTdfcGF6RTFUbUNyQWtZdjZhRTl6VlNDVG1Hbk5VRTJTZUJUY0NVa1QtWVVzY1VxdC1oQ01CQXUwQ3BYal9sa0VNa3dMRFRvcw?oc=5">紫牛新闻</a> · <a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE5CTy1XbVE0YTh6Q05SaGF0Ymw3bHFFMnA2VlZsTTdWLTdfcGF6RTFUbUNyQWtZdjZhRTl6VlNDVG1Hbk5VRTJTZUJUY0NVa1QtWVVzY1VxdC1oQ01CQXUwQ3BYal9sa0VNa3dMRFRvcw?oc=5">中国日报网</a></span></p>
+<blockquote class="soq"><p>▍→ 沿江高铁工期节点前移，沿线站点土地与物流预期重估。</p>
+</blockquote>
+<hr />
+<p><strong>② 华电燃料物流原副主任级咨询被查</strong></p>
+<p><strong>华电集团</strong>北京燃料物流有限公司原副主任级咨询<strong>申铉植</strong>接受纪律审查和监察调查，由中央纪委国家监委驻华电集团纪检监察组与地方监委联合办理。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE9BQ1ZsMnJkOTlJVHpVOXRWY3ZtZ3ZvbktnV2d0QXE3MTh1cmlrM05mNFV2RnB5QnlXVGkwQVZ0SlNuem5NNFBZZmRKQUZsSVFEVEJOOFBjRGpTUkppNXI1U1Z2em00YTVtSGtFZHJGMHVGc0pUSTZyNTNEd0VuRUE?oc=5">新华网</a></span></p>
+<blockquote class="soq"><p>▍→ 燃料采购环节是电力系统腐败高发区，后续或牵出供应商。</p>
+</blockquote>
+<hr />
+<p><strong>③ 烟台科技学院师生互扇耳光，教师被解约</strong></p>
+<p>烟台科技学院通报"师生互扇耳光"事件，涉事教师被解除劳务合同。教师回应称感到不被尊重，学生曾称其"犬吠"并做动作。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE42WTkxZy1xT2NjN1hRaEFKN0xPVlFfRTlLYUs0c3luaWJsR2FPeHhfd0lEdnN4VzJZRGF5RlVyd0wtYU1sYnUtX1k1V0d5cE1CN19PUmR4MnhaTUxrRkdMelY1aGtaUEs0OGZHa3NsUXQwM3R2T1hN?oc=5">ZAKER</a> · <a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE42WTkxZy1xT2NjN1hRaEFKN0xPVlFfRTlLYUs0c3luaWJsR2FPeHhfd0lEdnN4VzJZRGF5RlVyd0wtYU1sYnUtX1k1V0d5cE1CN19PUmR4MnhaTUxrRkdMelY1aGtaUEs0OGZHa3NsUXQwM3R2T1hN?oc=5">凤凰网</a></span></p>
+<blockquote class="soq"><p>▍→ 课堂管理边界无规章可依，同类纠纷会继续走舆论而非程序。</p>
+</blockquote>
+<hr />
+<p><strong>④ 入世25年：货物进口增长9倍多</strong></p>
+<p>商务部发布会披露，中国加入世贸组织后货物进口增长<strong>9倍多</strong>，成为世界经济重要稳定器；李成钢回应贸易顺差问题，并称个别国际机构"产业补贴"研究报告结论偏颇。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE1aQnhXX0M1a2JjQS1IdmE4QnN5VUlJTTRLTDI4MXR4czIxMG5wdVoyQlo4c0w3V243LWI2OC1rZDY0N3BuZHAwYXpNR2tpNjRPc3c?oc=5">第一财经</a> · <a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE1aQnhXX0M1a2JjQS1IdmE4QnN5VUlJTTRLTDI4MXR4czIxMG5wdVoyQlo4c0w3V243LWI2OC1rZDY0N3BuZHAwYXpNR2tpNjRPc3c?oc=5">观察者网</a></span></p>
+<blockquote class="soq"><p>▍→ 顺差争议进入"数据对轰"阶段，出口企业先承受对方关税成本。</p>
+</blockquote>
+<hr />
+<p><strong>⑤ 珠海航展：多款"20"系列装备集体亮相</strong></p>
+<p>第十六届中国航展上，多款编号为"<strong>20</strong>"的武器装备集体亮相，突出远程实力；"万吨大驱"<strong>珠海舰</strong>首次向公众开放。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1xbnBMQTRYS0Q3Q2pkM0pwc0pLX3N2WmNBcnJNTDFSdVozNTBzTUVPX2R2ZzJ2dmt6WEM3c1F0Nnc4ekI0MG5DN2JueHpIYzdyWndpTHhUTUJUYzBkbnc?oc=5">京报网</a> · <a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE5FYW1BNVhDMjN5cm1ibXpBd1Y2SXpiNjgtaEd1Y05mV3hHaEVNa1h1Uko3N0NlR3M1ak01VF9HemxXakpqaEJPRXBnaHFMZjV6TTlSRmtwNnh6MC1pcWUxLXl3?oc=5">新浪网</a></span></p>
+<blockquote class="soq"><p>▍→ 航展是对外军贸的橱窗，买家名单比展品清单更值得追。</p>
+</blockquote>
+<hr />
+<h2>国际</h2>
+<p><strong>⑥ 以色列议会将表决新政府，艾森科特接任总理</strong></p>
+<p>以色列议会预计<strong>周四</strong>表决由<strong>加迪·艾森科特</strong>领导的新政府，只需简单多数即可将<strong>内塔尼亚胡</strong>赶下台，新政府定于当地时间周四下午宣誓就职。艾森科特已任命前辛贝特负责人<strong>科恩</strong>等出任要职，新政府承诺在对内塔尼亚胡政策上作出重大改变。<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/ck868dxzxpgyo?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://www.npr.org/2026/12/10/nx-s1-6070666/israel-new-government">NPR</a> · <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxQcGNGOWJ4NkxMNkVGWXhxSmp5R21PZFhzRTZEV1FMbk42UG9EWm45VU1NLW0wYVppZTNobXdaTE44TWZzNHVVbWJwb0JxQnU5bFhrVUw3Sy1tSnd0UVBtazFIMGlPWDZ0SnNCNFRXNVNhV1N2VHRaRVhhMmRuWEI5YmpObkZZS3FCLVIzYTlZeXFYa2JWbUhMbmpfZUJwT3MwdkYwZTd3QXl0UFJTdDd2OUktM0VlOVNYaENOaDFtZjg?oc=5">Axios via Google News</a></span></p>
+<blockquote class="soq"><p>▍→ 加沙政策与司法改革路线可能转向，先看联合政府席位分配。</p>
+</blockquote>
+<hr />
+<p><strong>⑦ 全球气温首次突破2摄氏度</strong></p>
+<p>全球气温有记录以来首次超过<strong>2摄氏度</strong>阈值，此前刚经历有记录以来最暖的<strong>11月</strong>，专家称这是气候走向的"严酷预演"。<span class="src">来源：<a href="https://www.aljazeera.com/news/2026/12/10/global-temperatures-exceed-2-degrees-for-first-time-on-record?traffic_source=rss">半岛电视台</a></span></p>
+<blockquote class="soq"><p>▍→ 单年越线不等于巴黎协定失效，但保险与再保定价会先动。</p>
+</blockquote>
+<hr />
+<p><strong>⑧ 欧盟就军队跨境快速调动达成协议</strong></p>
+<p>欧盟成员国就简化军队在欧洲境内跨境调动达成协议，背景是对俄罗斯威胁欧洲大陆的担忧上升。<span class="src">来源：<a href="https://www.aljazeera.com/news/2026/12/10/eu-states-agree-deal-to-fast-track-military-movement-across-europe?traffic_source=rss">半岛电视台</a></span></p>
+<blockquote class="soq"><p>▍→ 跨境通行审批从各国主权事项变成欧盟统一流程，铁路公路运力先受益。</p>
+</blockquote>
+<hr />
+<p><strong>⑨ 众议院通过法案禁止中国汽车在美销售</strong></p>
+<p>美国众议院以两党大力支持通过法案，禁止中国汽车在美国销售，目的是保护美国车企与本地就业；法案仍须参议院批准并经<strong>特朗普</strong>签署才能成法。<span class="src">来源：<a href="https://cn.nytimes.com/usa/20261210/congress-china-car-ban/?utm_source=RSS">纽约时报中文网</a></span></p>
+<blockquote class="soq"><p>▍→ 中国车企的北美路径只剩墨西哥建厂或放弃，先看参议院排期。</p>
+</blockquote>
+<hr />
+<p><strong>⑩ 朝鲜连续第二天发射弹道导弹</strong></p>
+<p>朝鲜连续第二天发射弹道导弹，方向为东海／日本海，为今年又一轮密集武器测试。<span class="src">来源：<a href="https://www.aljazeera.com/news/2026/12/10/north-korea-spends-second-day-launching-ballistic-missiles?traffic_source=rss">半岛电视台</a></span></p>
+<blockquote class="soq"><p>▍→ 连续两天发射通常对应内部政治节点，看是否伴随官方社论。</p>
+</blockquote>
+<hr />
+<p><strong>⑪ 加拿大发布"北极星"外交政策，降低对美依赖</strong></p>
+<p>加拿大公布二十年来首份新外交政策计划"<strong>北极星</strong>"，称将不再"过度依赖任何单一伙伴"，重点放在与欧洲的"基石"关系，并强调中国与印度的重要性。<span class="src">来源：<a href="https://www.theguardian.com/world/2026/dec/09/canada-north-star-foreign-policy-plan-reliance-us">卫报</a></span></p>
+<blockquote class="soq"><p>▍→ 北美供应链"去单一化"从口号进入文件，关键矿产条款值得逐条读。</p>
+</blockquote>
+<hr />
+<h2>数据与日程</h2>
+<p><strong>⑫ 英伟达CEO薪酬：1美元，至2028年</strong></p>
+<p>黄仁勋年薪降至<strong>1美元</strong>，放弃奖金与新股票奖励至<strong>2028年</strong>，其他高管薪酬照常。<span class="src">来源：<a href="https://www.aljazeera.com/news/2026/12/10/nvidia-cuts-jensen-huangs-salary-to-1-how-will-he-get-by?traffic_source=rss">半岛电视台</a></span></p>
+<blockquote class="soq"><p>▍→ 薪酬与风险脱钩后，追责焦点转向董事会与合规部门。</p>
+</blockquote>
+<hr />
+<p><strong>⑬ 中国入世后货物进口增长9倍多</strong></p>
+<p>商务部发布会数据：入世以来货物进口增长<strong>9倍多</strong>，经济总量增长<strong>11倍以上</strong>。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE1aQnhXX0M1a2JjQS1IdmE4QnN5VUlJTTRLTDI4MXR4czIxMG5wdVoyQlo4c0w3V243LWI2OC1rZDY0N3BuZHAwYXpNR2tpNjRPc3c?oc=5">第一财经</a></span></p>
+<blockquote class="soq"><p>▍→ 进口增速是内需的代理指标，与顺差争议互为镜像。</p>
+</blockquote>
+<hr />
+<p><strong>⑭ 日程：以色列新政府周四宣誓</strong></p>
+<p>以色列第<strong>38</strong>届政府预计当地时间<strong>周四下午</strong>宣誓就职，此前<strong>10月</strong>举行大选。<span class="src">来源：<a href="https://www.npr.org/2026/12/10/nx-s1-6070666/israel-new-government">NPR</a></span></p>
+<blockquote class="soq"><p>▍→ 宣誓后48小时内的首批人事任命，决定政策转向幅度。</p>
+</blockquote>
+<hr />
+<h2>两个判断</h2>
+<h3>判断一 · 往回看（因果）</h3>
+<blockquote class="soi"><p>▍推断：<strong>英伟达的"1美元年薪"是出口管制成本内部化的信号，不是公关动作。</strong> 过去两年，管制以"许可"形式存在，成本落在客户和渠道；现在走私案起诉、国会审查、国务院与商务部公开分歧三件事同时发生，意味着成本开始落到公司治理层——风险披露、高管薪酬、董事会责任。黄仁勋放弃奖金与股票至2028年，恰好覆盖下一轮出口许可重估周期。各方真正在算的账是：如果许可进一步收紧，谁来承担收入缺口？公司用"个人不获利"提前回答了追责问题，但没有回答收入问题——这才是那份风险披露里"国际销售可能损害业务"的真正含义。</p>
+</blockquote>
+<h3>判断二 · 往前看（预测）</h3>
+<blockquote class="soi"><p>▍推断：<strong>如果众议院的中国汽车禁令法案是真有推进意愿，那么在2027年3月31日之前，应该看到参议院相关委员会举行至少一次标记up（markup）并排定全院表决时间。</strong> 若到期只有听证会、声明而无委员会文本推进，说明该法案与2026年多轮对华法案一样，止步于"表态立法"，真正约束中国车企的仍是关税与实体清单。可观察的替代指标：参议院银行委员会或商务委员会是否发布法案文本修订版。</p>
+</blockquote>
+<hr />
+<h2>纠偏</h2>
+<ul>
+<li><strong>"全球气温首次突破2摄氏度"</strong>：这是<strong>单年</strong>越线，不等于《巴黎协定》的长期温控目标失效。协定口径看多年平均值，单年数据受厄尔尼诺放大。不要把"首次"读成"永久"。</li>
+<li><strong>"英伟达CEO年薪1美元"</strong>：黄仁勋的主要财富来自持股，年薪本就不是其主要收入。1美元年薪的实质是<strong>放弃奖金与新股</strong>，不是"零收入"。部分中文标题把它写成"降薪"，弱化了"至2028年"这个时间承诺的分量。</li>
+</ul>
+<hr />
+<h2>本期未覆盖</h2>
+<ul>
+<li><strong>陈吉宁落马与张國清赴上海</strong>：条目仅有专家判断与人事推测，无官方通报文本，不敢写。卡在"未读原文／口径不明"。</li>
+<li><strong>Anthropic与OpenAI称发现ECC加密漏洞</strong>：涉及银行交易与通信平台，影响面可能极大，但条目只有概述，无技术细节与受影响系统清单，无法评估。卡在"未读原文"。</li>
+<li><strong>梁杰财案引发的亚裔名人表态争议</strong>：多条来源覆盖，但核心是舆论与身份政治，缺乏可核查的硬信息（如具体表态时间线、平台数据），按"国内只写硬信息"规则未纳入。</li>
+<li><strong>BBC调查中国毕业生招聘骗局（损失上亿元）</strong>：单一媒体调查，无监管机构回应或立案信息，暂不写。卡在"单一来源＋无官方口径"。</li>
+<li><strong>普京年度记者会</strong>：条目只有预告与直播信息，无实质内容，等实录。</li>
+</ul><nav class="back"><a href="../index.html">← 返回最新一期</a></nav>
+</body>
+</html>
