@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>每日简报 · 2026-12-12</title>
+<style>
+  :root {
+    --fg:#000000; --fg-soft:#141414; --bg:#ffffff; --muted:#5c5c60;
+    --line:#dcdcdf; --line-soft:#ededf0; --accent:#b3352b; --pill:rgba(120,120,128,.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg:#e9e9eb; --fg-soft:#c6c6ca; --bg:#111112; --muted:#8e8e93;
+      --line:#26262a; --line-soft:#1d1d20; --accent:#e37a6e; --pill:rgba(150,150,160,.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; padding: 26px 20px 76px; max-width: 720px;
+    background: var(--bg); color: var(--fg);
+    font: 16.5px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; padding: 22px 16px 64px; }
+  }
+  h1 {
+    font-size: 1.5em; font-weight: 700; line-height: 1.32;
+    letter-spacing: -.015em; margin: 0 0 .12em;
+  }
+  h2 {
+    position: relative;
+    font-size: .95em; font-weight: 650; letter-spacing: .1em; color: var(--fg-soft);
+    margin: 2.8em 0 1.05em; padding: 0 0 .5em .8em;
+    border-bottom: 1px solid var(--line);
+  }
+  h2::before {
+    content: ""; position: absolute; left: 0; top: .16em; bottom: .62em;
+    width: 3px; border-radius: 2px; background: var(--accent); opacity: .55;
+  }
+  h3 { font-size: 1.02em; font-weight: 650; margin: 1.7em 0 .55em; }
+  p { margin: 1.05em 0; }
+  li { margin: .55em 0; }
+  strong { font-weight: 650; }
+  a {
+    color: var(--accent); text-decoration: none;
+    border-bottom: 1px solid rgba(128,128,128,.34);
+  }
+  a:hover { border-bottom-color: var(--accent); }
+  blockquote {
+    margin: 1.2em 0; padding: .7em 1em; color: var(--fg-soft);
+    border-left: 3px solid var(--line); font-size: .95em;
+  }
+  /* 「> ▍→ 后果句」：黑色正文 + 红色竖线，从事实里跳出来 */
+  blockquote.soq {
+    margin: .85em 0 .2em; padding: .3em 0 .3em .95em;
+    border-left: 3px solid var(--accent);
+    color: var(--fg); font-size: .96em; line-height: 1.75; font-weight: 500;
+  }
+  blockquote.soq p { margin: .15em 0; }
+  /* 「> ▍推断」：整段推断，用不同底色再区分一层 */
+  blockquote.soi {
+    margin: .9em 0; padding: .85em 1em;
+    border-left: 3px solid #6b6b70; background: rgba(120,120,128,.07);
+    color: var(--fg); font-size: .96em; line-height: 1.78;
+  }
+  blockquote.soi p { margin: .3em 0; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
+  code {
+    background: var(--pill); padding: .12em .4em;
+    border-radius: 4px; font-size: .88em;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .9em; margin: 1.2em 0; }
+  th, td { border: 1px solid var(--line); padding: .5em .65em; text-align: left; vertical-align: top; }
+
+  /* 顶部时间戳 */
+  .stamp {
+    color: var(--muted); font-size: .78em; letter-spacing: .03em;
+    margin: 0 0 1.5em; display: flex; align-items: center; gap: .5em;
+  }
+  .stamp::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex: none;
+  }
+
+  /* 可信度标签 */
+  .tag {
+    display: inline-block; font-size: .75em; font-weight: 500; line-height: 1.6;
+    padding: .06em .5em; border-radius: 4px; margin-right: .45em;
+    vertical-align: .1em; white-space: nowrap;
+    background: var(--pill); color: var(--muted);
+  }
+  .tag.ev  { color: #2f7d4f; background: rgba(47,125,79,.13); }
+  .tag.off { color: #3a6ea5; background: rgba(58,110,165,.13); }
+  .tag.chk { color: #96660f; background: rgba(150,102,15,.15); }
+  @media (prefers-color-scheme: dark) {
+    .tag.ev  { color: #79d3a2; background: rgba(121,211,162,.15); }
+    .tag.off { color: #8dbdee; background: rgba(141,189,238,.15); }
+    .tag.chk { color: #e2b562; background: rgba(226,181,98,.16); }
+  }
+
+  /* 「→」后果句 */
+  .so {
+    display: block; margin: .55em 0 .15em; padding: .1em 0 .1em .8em;
+    border-left: 2px solid var(--accent);
+    color: var(--fg-soft); font-size: .95em; line-height: 1.7;
+  }
+
+  /* 新闻列表：去符号，用细分隔线 */
+  ul.news { list-style: none; padding: 0; margin: 0; }
+  ul.news > li {
+    margin: 0; padding: 1.1em 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  ul.news > li:first-child { border-top: none; padding-top: .15em; }
+  ul.news > li > p { margin: 0; }
+
+  /* 来源 */
+  .src {
+    display: block; margin-top: .55em;
+    font-size: .76em; color: var(--muted); letter-spacing: .03em;
+  }
+  .src a {
+    color: var(--muted); border-bottom: 1px dotted rgba(128,128,128,.45);
+  }
+  .src a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* 归档 */
+  nav.archive {
+    margin-top: 3.4em; padding-top: 1.4em;
+    border-top: 1px solid var(--line);
+  }
+  nav.archive h2 { margin: 0 0 .9em; border: none; padding: 0; }
+  .arcrow {
+    display: flex; align-items: baseline; gap: 1em;
+    padding: .55em 0; border-bottom: 1px solid var(--line-soft);
+  }
+  .arcrow:last-child { border-bottom: none; }
+  .ym { color: var(--muted); font-size: .8em; white-space: nowrap; min-width: 6.6em; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4em; }
+  .chips a {
+    display: inline-block; min-width: 2em; text-align: center;
+    padding: .06em .35em; border-radius: 5px;
+    font-size: .86em; font-variant-numeric: tabular-nums;
+    color: var(--fg-soft); background: var(--pill); border-bottom: none;
+  }
+  .chips a:hover { color: #fff; background: var(--accent); }
+  .empty { color: var(--muted); font-size: .86em; }
+
+  nav.back { margin-top: 3.4em; font-size: .9em; }
+</style>
+</head>
+<body>
+<p class="stamp">2026-12-12 20:20 更新 · 北京时间</p>
+<h1>每日简报 · 2026-12-12</h1>
+<h2>一句话</h2>
+<p><strong>中央经济工作会议把"就业"提到最前，2027 年增长目标被外部分析定在 4.5% 左右。</strong><br />
+这是"十五五"开局年的定调会，措辞顺序的变化比数字更值得看。</p>
+<h2>今日主线</h2>
+<h3>发生了什么</h3>
+<p><strong>中央经济工作会议</strong>在北京举行，会议对 <strong>2027 年</strong>经济工作作出部署，<strong>就业</strong>被列为最突出的关切，位置前移。亚洲协会在发给 BBC 中文的分析中预计，2027 年增长目标将定在 <strong>4.5% 左右</strong>，北京将维持大体支持性的财政与货币立场，但<strong>财政赤字不会大幅扩张</strong>。同期新华社发布会议侧记，多家官媒以"稳""新""优"概括开局之年经济成色。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/ckdd1lq9953ro/trad?at_medium=RSS&amp;at_campaign=rss">BBC 中文</a> · <a href="https://news.google.com/rss/articles/CBMid0FVX3lxTFB3RTB6dEJ4cW9zYXFLeGh1X2lOVmh0VHRIeENQcjl5eWxGVWVBVHBXM1pudDh2MG5jeURva1IxeF9hWkhmMmpXdWk0VjJ5MVBwM0h5dG9EZUpVdHlRbzM1aE9fOV94UVZYeHYzTndlMUJwaS1FV2VZ?oc=5">新华网</a></span></p>
+<h3>为什么重要</h3>
+<blockquote class="soi"><p>▍推断：<strong>"就业"前移，等于承认增长目标本身已不足以描述压力所在。</strong> 4.5% 这个量级若成立，意味着容忍度比"保五"时代放宽，但口径从"总量"转向"岗位"。赤字不扩张的表态，则说明刺激的边际工具从中央加杠杆转向准财政与结构性工具。对大学生而言，真正的传导变量不是 GDP 数字，而是会议后各地高校毕业生就业专项、国企与事业单位招聘节奏、以及服务业岗位的恢复速度。</p>
+</blockquote>
+<h3>接下来看什么</h3>
+<ul>
+<li><strong>目标数字</strong>：2027 年增长目标在明年 3 月政府工作报告中正式公布，看是否落在 4.5% 附近。</li>
+<li><strong>赤字率</strong>：看预算报告里的赤字率与专项债额度，是否印证"不大幅扩张"。</li>
+<li><strong>就业指标</strong>：看是否新增城镇调查失业率之外的青年就业单列口径。</li>
+<li><strong>落地文件</strong>：看会后各部委与省份的配套文件，尤其是吸纳毕业生的行业清单。</li>
+</ul>
+<hr />
+<h2>国内</h2>
+<p><strong>① 中央经济工作会议定调 2027，就业前移</strong></p>
+<p>会议部署 2027 年经济工作，<strong>就业</strong>被置于最突出位置。亚洲协会预计增长目标约 <strong>4.5%</strong>，财政货币维持支持性，赤字不大幅扩张。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/ckdd1lq9953ro/trad?at_medium=RSS&amp;at_campaign=rss">BBC 中文</a></span></p>
+<blockquote class="soq"><p>▍→ 明年春招的岗位供给，比 GDP 数字更早给出答案。</p>
+</blockquote>
+<hr />
+<p><strong>② 粮食单产首次突破 400 公斤</strong></p>
+<p>2026 年全国粮食增产丰收，<strong>单产首次突破 400 公斤</strong>，总产 <strong>14446.9 亿斤</strong>，面积、单产、总产三项均增。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE5hXzBkX25nc1NNNFNwNDJTdVdzNUc3MzBQZDE5UDN0NGFPRHp3dS1hbjZzaEQtdlFmdFJfYS1yeno1SVRyUlhFV1JoeDNvM2tURXQxV0lKUm5HcklHQkI1a18yVVI1MWp0NzRKLQ?oc=5">中国之声</a></span></p>
+<blockquote class="soq"><p>▍→ 单产贡献超过面积，种业与农机订单先受益。</p>
+</blockquote>
+<hr />
+<p><strong>③ 五省启动低温雨雪冰冻四级响应</strong></p>
+<p>两部门对<strong>安徽、河南、湖北、湖南、贵州</strong>启动国家低温雨雪冰冻灾害<strong>四级应急响应</strong>，湖北等地备足融雪剂 10 天用量、草垫麻袋 5.5 万余条。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMifkFVX3lxTE03eVJUeXk2NU1KU2xsU1d0dE5abE03UFRjM082N1o3OS1oZThpd2M3MUd6MEl2OE1oLUExaW8zRGZOUjNjb29oZ3V5ajF3TFhWTHJoUDJKVjVJc2ZPYUtaVEVVQkRpbDkyQkZqRlhsNEM2WjR6Zm9XWEhCWGZNdw?oc=5">新华网</a></span></p>
+<blockquote class="soq"><p>▍→ 跨省物流与电力抢修成本上升，看高速封路时长。</p>
+</blockquote>
+<hr />
+<p><strong>④ 入世 25 周年，官方回应贸易顺差</strong></p>
+<p>中国加入世贸组织 <strong>25 周年</strong>，官方强调恪守承诺。商务部副部长<strong>李成钢</strong>回应顺差称"我们想买，他们不卖"。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQdkRnZ0tjeW12ZVdNeVBFbmNwaHJWZVhlTl82eFFpS3ZsdUZaNUdiUjM1bEJHMjlIMG5NMGZTOE5rVXNvamVkZEdKUXZZM0NGQ3lkbmc3TnZhclQwWjFoMkp6aUJxdG4xZ1k5NDh3U19QUUVUME1OM1RfQndDemJDV3VTSWxSM0pn?oc=5">Sohu</a></span></p>
+<blockquote class="soq"><p>▍→ 出口管制清单的松紧，决定这句表态能否兑现。</p>
+</blockquote>
+<hr />
+<p><strong>⑤ 习近平将赴美出席 G20 峰会</strong></p>
+<p>官方发布前瞻，<strong>习近平</strong>主席将赴美国出席<strong>二十国集团领导人峰会</strong>。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMickFVX3lxTE5uQ1FINi0wR0hZMFB0d0hmUVc0eXROR3Z0X0FKOG9JaGxGTWlySlVrQlFGenV1MW5fN0hERXg3ZVpTZ2pGdEFZakUtUkdZem1aNEpoWHQtNi1idkpYS2ZyRmRsSlV6Z0EzSkV5WkE5WEhKQQ?oc=5">人民网</a></span></p>
+<blockquote class="soq"><p>▍→ 元首会晤窗口打开，关税与芯片管制的谈判节奏随之变。</p>
+</blockquote>
+<hr />
+<h2>国际</h2>
+<p><strong>⑥ 俄乌同意节日停火与换俘</strong></p>
+<p>普京与泽连斯基分别与特朗普通话后，俄乌表态支持<strong>圣诞与新年两段短期停火</strong>，并同意 <strong>3404 人</strong>换俘。<span class="src">来源：<a href="https://www.aljazeera.com/news/2026/12/12/russia-ukraine-agree-holiday-ceasefire-will-it-hold?traffic_source=rss">半岛电视台</a> · <a href="https://www.bbc.co.uk/news/articles/c6y80m73jd1go?at_medium=RSS&amp;at_campaign=rss">BBC</a></span></p>
+<blockquote class="soq"><p>▍→ 停火只覆盖节日，看 1 月中旬后战线是否回推。</p>
+</blockquote>
+<hr />
+<p><strong>⑦ 艾森科特就任以色列总理</strong></p>
+<p>以色列议会表决通过由<strong>加迪·艾森科特</strong>领导的新政府，内塔尼亚胡下台并誓言反攻。加沙袭击在其上任第二日仍在继续。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/cwp83ldeym1xo/trad?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://www.npr.org/2026/12/10/nx-s1-6070666/israel-new-government">NPR</a></span></p>
+<blockquote class="soq"><p>▍→ 联盟含多个党派，看预算与征兵法案先在哪一步卡住。</p>
+</blockquote>
+<hr />
+<p><strong>⑧ 塞尔维亚军工厂爆炸，14 名中国公民留院</strong></p>
+<p>塞尔维亚一处炸药工厂发生爆炸，当地官员称多人死亡、数百人受伤。<strong>14 名中国公民</strong>受波及留院治疗。<span class="src">来源：<a href="https://www.npr.org/2026/12/12/g-s1-159042/a-huge-blast-at-a-serbian-explosives-factory-causes-fatalities-and-injures-hundreds">NPR</a> · <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE01VXZsXzYwMWpvWmxnTm1IQ3QxYVVFZ2g4aHRLZGxDR0dBTHhWMXU2aXBINVZwTXpyRF9Ub0wtUm1PYlFVTmtuWjRBNjd5RWkzMVVCeDdDeUduVk9mbllZTzhlNWpGVWdEYkpKNVV0NnNWU3JZTG9tRVVONjktdHM?oc=5">新华网</a></span></p>
+<blockquote class="soq"><p>▍→ 中资在中东欧的厂区安全审查会被提上日程。</p>
+</blockquote>
+<hr />
+<p><strong>⑨ 全球护照数据外泄，多国政要中招</strong></p>
+<p>一名安全研究员披露<strong>六国</strong>出入境与移民系统漏洞，可访问数百万本护照与签证数据，哈里、梅根、马克龙、奥尔特曼等资料被公开。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/c5gm3d0gx9kko/trad?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNakx0Mk1VRS1SaVNqenFBRlI0NldrN0UyVUhxOV9JY3N6Qy0yUzVVRl9ldVFOS1BDaVFobXFzTW1IMGxXMWt5ZlZPZ01veW5qb29YU3ZxdF9QaEp3TU50SjhUa2RRRXNPRzhIN2QxY3c4N1ZXQTJoY09zQWxoMTVBUHVOZ3VjSDNYaUJVb1BfY05hZGEyMFZOQ1lxTzhIXzMwLS12azUxMWpkTy1oVHRvLThTaULSAboBQVVfeXFMTk56ZElXVFN6dEdXeXlldlRlUTVDRF9xTlhqOHFFVG5VLWlCVmlieDhpbWdTTDNiY3o1Z1dHTDU3QmtGemh5aFhsLVdCZkdBYVFnYThkY3l6LWQwVVdxNWRsbGxKUEpMY0s1aDR1WGQtQjZaUEZPSUIzdktWUFg2VTlnWm1SM1d0LTlYdlF6MTJkOGktcWhXeDlTbDRBWmhfNWRiX3N4eVVrMUhLV05USy04MDVzMW8zcEd3?oc=5">半岛电视台</a></span></p>
+<blockquote class="soq"><p>▍→ 签证系统外包商的合同条款，会成为下一轮追责焦点。</p>
+</blockquote>
+<hr />
+<p><strong>⑩ 日本定 4100 亿美元防卫计划</strong></p>
+<p>日本公布创纪录防卫支出计划，总额 <strong>4100 亿美元</strong>，背景是美国持续施压盟友增加军费。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxPcUlQbWdHS28wOU9rcnZoenl2TmgzN3c1NUdDaENaY2tKclotaFh0dzVNUS14UjVXeEJFaGRlY1l2V0tBWnI0c3V3cU9XQ3hvRTJCenB5SzNHbld4dk1BTDFEWGdEU0Z3VzFEbjZUUW1FXzNGUEpOTDBqbF94bWE2a1F1Tnpxd0lCYmlRNm5aQ3MzSG1UVG5oUzMxYXZZT1A0LUJUQTA0a0x2bmY1NWRhcmNDSQ?oc=5">路透</a></span></p>
+<blockquote class="soq"><p>▍→ 采购清单指向导弹与远程打击，周边军备预算跟着上调。</p>
+</blockquote>
+<hr />
+<p><strong>⑪ 加拿大设首个对外情报机构</strong></p>
+<p>卡尼宣布设立加拿大首个对外情报机构，对标英国军情六处，称将带来"更大战略自主"，此前数十年依赖美国。<span class="src">来源：<a href="https://www.theguardian.com/world/2026/dec/10/canada-launches-first-foreign-spy-agency">卫报</a></span></p>
+<blockquote class="soq"><p>▍→ 五眼内部的情报分工与共享条款要重谈。</p>
+</blockquote>
+<hr />
+<h2>数据与日程</h2>
+<p><strong>⑫ 美国参院通过拨款法案，避免政府关门</strong></p>
+<p>参议院通过众议院已批的支出法案，送交总统签署，<strong>周五</strong>截止期限前完成。<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/cwj0538ngd21o?at_medium=RSS&amp;at_campaign=rss">BBC</a></span></p>
+<blockquote class="soq"><p>▍→ 关门风险解除，但拨款只覆盖短期，看下一个截止日。</p>
+</blockquote>
+<hr />
+<p><strong>⑬ 纽约地铁谋杀案今年 10 宗，同比翻倍</strong></p>
+<p>梁杰财遇袭身亡后，公开数据显示纽约公共交通系统内谋杀案同比增加一倍多，今年至今 <strong>10 宗</strong>。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/cmdx1dggpe92o/trad?at_medium=RSS&amp;at_campaign=rss">BBC</a></span></p>
+<blockquote class="soq"><p>▍→ 两名未成年被告在家庭法院受审，量刑争议进入州法层面。</p>
+</blockquote>
+<hr />
+<p><strong>⑭ 也门监狱遭袭死亡升至 41 人</strong></p>
+<p>胡塞武装控制的监狱遭空袭，死亡人数升至 <strong>41 人</strong>；胡塞方面威胁袭击利雅得金融区与吉达港。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxObVA0M21rakJyU2JJd3hyd093QWVMZGtTWmVldGxXbkIzNVl3blMyczhULXpWQkNDcW5fd3dwdWoyWkN1YXIxM2taLVVKNk1sNjMzZzltNWpFR0wyS1JLN2dfZVgtUVZlRWp5LWN6SkgtenVFMEtkUTNqSU54MHFvbXZ4QUgtTmI0LXFnQg?oc=5">AP</a> · <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxNeVlSc1VxNUZod1FSNVZtY2F0SkhSbU1yRWpfLTRTSjBaWS1Sd0R5VHN6ZjFaaEx0SEJZako2ODdVeU1UaWF4OHNmT2h1MEJsV2FHcTZyTE1oYXUyUUNseEVFZV9QbW5odU56LXI2eF9naEg3WUxmcHYzUExLaTlxTEljNkl6YXNMT2dGOG80V2xxMlYzQmRvd1V0UHVzUjNYUTFQTmFPOERVcFpjdFRIeg?oc=5">路透</a></span></p>
+<blockquote class="soq"><p>▍→ 红海航运保费再涨，绕行好望角的成本回到账上。</p>
+</blockquote>
+<hr />
+<h2>两个判断</h2>
+<h3>判断一 · 往回看（因果）</h3>
+<blockquote class="soi"><p>▍推断：<strong>"就业前移"不是修辞调整，是增长目标失效后的替代锚。</strong> 过去几年，5% 左右的增速已无法自动转化为青年岗位，服务业吸纳能力受平台经济整顿与地产链条收缩双重压制。会议把就业顶到最前，等于承认考核口径要从"产出"切到"岗位"，而赤字不扩张的表态说明中央不愿再用总量加杠杆兜底。各方真正在算的账是：地方专项债与准财政工具能撬动多少服务业岗位，以及国企、事业单位的招聘额度能否在明年春招前落地。这也解释了为什么官媒同步强调"稳""新""优"——稳是底线，新是产业方向，优是效率要求，三者拼起来就是"不靠大水漫灌也要出岗位"。</p>
+</blockquote>
+<h3>判断二 · 往前看（预测）</h3>
+<blockquote class="soi"><p>▍推断：<strong>如果"就业优先"是真定调而非措辞，那么在 2027 年 3 月 31 日之前，应该看到至少一个部委或省份出台专门针对高校毕业生的岗位扩容文件，且带明确数量指标。</strong> 可检验的现象是：文件里出现"新增岗位 XX 万个"或"国有企业招聘规模不低于上年"这类可数表述，而不是"促进""鼓励""支持"这类无指标动词。若到 3 月底只有会议精神的重复传达、没有带数字的配套文件，说明就业前移停留在表述层，明年春招的实际岗位供给不会明显好于今年。</p>
+</blockquote>
+<hr />
+<h2>纠偏</h2>
+<ul>
+<li><strong>"4.5% 增长目标"不是官方数字。</strong> 这是亚洲协会在给 BBC 中文的分析中作出的<strong>预计</strong>，会议通稿未公布具体目标值，正式数字要等明年 3 月政府工作报告。本条已在主线中标注来源，但读者容易把"预计"读成"已定"。</li>
+<li><strong>梁杰财案的两名未成年被告尚未定罪。</strong> 现有报道只说将在家庭法院受审，量刑争议属政界与舆论主张，不等于法律已修改。</li>
+<li><strong>"英伟达间谍丑闻"目前只有纽约时报一方叙述</strong>，涉及的具体指控内容与官方回应未在条目中给出，本简报未将其列入国际栏。</li>
+</ul>
+<h2>本期未覆盖</h2>
+<ul>
+<li><strong>英伟达对华芯片去向与黄仁勋的出租模式改革</strong>：条目 [26] 提到业务重构，但缺少中国监管方的对应表态，无法判断对国内算力供给的实际影响，故不写。</li>
+<li><strong>陈友麟案闭门审理</strong>：条目 [25] 只有家属转述，无中方司法口径，卡在"未读原文／口径不明"。</li>
+<li><strong>神韵纽约总部被搜查</strong>：条目 [21] 为单一来源，且涉及在办刑事调查，事实边界不清。</li>
+<li><strong>德国选择党赢下萨克森-安哈尔特州</strong>：条目 [36] 只有半岛电视台一方，缺州议会席位数据与组阁可行性，暂不写。</li>
+<li><strong>印尼副总统更替与"窃听普拉博沃通话"调查</strong>：条目 [55] 信息过碎，无法确认调查对象与法律依据。</li>
+</ul><nav class="back"><a href="../index.html">← 返回最新一期</a></nav>
+</body>
+</html>
