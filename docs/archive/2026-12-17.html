@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>每日简报 · 2026-12-17</title>
+<style>
+  :root {
+    --fg:#000000; --fg-soft:#141414; --bg:#ffffff; --muted:#5c5c60;
+    --line:#dcdcdf; --line-soft:#ededf0; --accent:#b3352b; --pill:rgba(120,120,128,.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg:#e9e9eb; --fg-soft:#c6c6ca; --bg:#111112; --muted:#8e8e93;
+      --line:#26262a; --line-soft:#1d1d20; --accent:#e37a6e; --pill:rgba(150,150,160,.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; padding: 26px 20px 76px; max-width: 720px;
+    background: var(--bg); color: var(--fg);
+    font: 16.5px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; padding: 22px 16px 64px; }
+  }
+  h1 {
+    font-size: 1.5em; font-weight: 700; line-height: 1.32;
+    letter-spacing: -.015em; margin: 0 0 .12em;
+  }
+  h2 {
+    position: relative;
+    font-size: .95em; font-weight: 650; letter-spacing: .1em; color: var(--fg-soft);
+    margin: 2.8em 0 1.05em; padding: 0 0 .5em .8em;
+    border-bottom: 1px solid var(--line);
+  }
+  h2::before {
+    content: ""; position: absolute; left: 0; top: .16em; bottom: .62em;
+    width: 3px; border-radius: 2px; background: var(--accent); opacity: .55;
+  }
+  h3 { font-size: 1.02em; font-weight: 650; margin: 1.7em 0 .55em; }
+  p { margin: 1.05em 0; }
+  li { margin: .55em 0; }
+  strong { font-weight: 650; }
+  a {
+    color: var(--accent); text-decoration: none;
+    border-bottom: 1px solid rgba(128,128,128,.34);
+  }
+  a:hover { border-bottom-color: var(--accent); }
+  blockquote {
+    margin: 1.2em 0; padding: .7em 1em; color: var(--fg-soft);
+    border-left: 3px solid var(--line); font-size: .95em;
+  }
+  /* 「> ▍→ 后果句」：黑色正文 + 红色竖线，从事实里跳出来 */
+  blockquote.soq {
+    margin: .85em 0 .2em; padding: .3em 0 .3em .95em;
+    border-left: 3px solid var(--accent);
+    color: var(--fg); font-size: .96em; line-height: 1.75; font-weight: 500;
+  }
+  blockquote.soq p { margin: .15em 0; }
+  /* 「> ▍推断」：整段推断，用不同底色再区分一层 */
+  blockquote.soi {
+    margin: .9em 0; padding: .85em 1em;
+    border-left: 3px solid #6b6b70; background: rgba(120,120,128,.07);
+    color: var(--fg); font-size: .96em; line-height: 1.78;
+  }
+  blockquote.soi p { margin: .3em 0; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
+  code {
+    background: var(--pill); padding: .12em .4em;
+    border-radius: 4px; font-size: .88em;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .9em; margin: 1.2em 0; }
+  th, td { border: 1px solid var(--line); padding: .5em .65em; text-align: left; vertical-align: top; }
+
+  /* 顶部时间戳 */
+  .stamp {
+    color: var(--muted); font-size: .78em; letter-spacing: .03em;
+    margin: 0 0 1.5em; display: flex; align-items: center; gap: .5em;
+  }
+  .stamp::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex: none;
+  }
+
+  /* 可信度标签 */
+  .tag {
+    display: inline-block; font-size: .75em; font-weight: 500; line-height: 1.6;
+    padding: .06em .5em; border-radius: 4px; margin-right: .45em;
+    vertical-align: .1em; white-space: nowrap;
+    background: var(--pill); color: var(--muted);
+  }
+  .tag.ev  { color: #2f7d4f; background: rgba(47,125,79,.13); }
+  .tag.off { color: #3a6ea5; background: rgba(58,110,165,.13); }
+  .tag.chk { color: #96660f; background: rgba(150,102,15,.15); }
+  @media (prefers-color-scheme: dark) {
+    .tag.ev  { color: #79d3a2; background: rgba(121,211,162,.15); }
+    .tag.off { color: #8dbdee; background: rgba(141,189,238,.15); }
+    .tag.chk { color: #e2b562; background: rgba(226,181,98,.16); }
+  }
+
+  /* 「→」后果句 */
+  .so {
+    display: block; margin: .55em 0 .15em; padding: .1em 0 .1em .8em;
+    border-left: 2px solid var(--accent);
+    color: var(--fg-soft); font-size: .95em; line-height: 1.7;
+  }
+
+  /* 新闻列表：去符号，用细分隔线 */
+  ul.news { list-style: none; padding: 0; margin: 0; }
+  ul.news > li {
+    margin: 0; padding: 1.1em 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  ul.news > li:first-child { border-top: none; padding-top: .15em; }
+  ul.news > li > p { margin: 0; }
+
+  /* 来源 */
+  .src {
+    display: block; margin-top: .55em;
+    font-size: .76em; color: var(--muted); letter-spacing: .03em;
+  }
+  .src a {
+    color: var(--muted); border-bottom: 1px dotted rgba(128,128,128,.45);
+  }
+  .src a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* 归档 */
+  nav.archive {
+    margin-top: 3.4em; padding-top: 1.4em;
+    border-top: 1px solid var(--line);
+  }
+  nav.archive h2 { margin: 0 0 .9em; border: none; padding: 0; }
+  .arcrow {
+    display: flex; align-items: baseline; gap: 1em;
+    padding: .55em 0; border-bottom: 1px solid var(--line-soft);
+  }
+  .arcrow:last-child { border-bottom: none; }
+  .ym { color: var(--muted); font-size: .8em; white-space: nowrap; min-width: 6.6em; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4em; }
+  .chips a {
+    display: inline-block; min-width: 2em; text-align: center;
+    padding: .06em .35em; border-radius: 5px;
+    font-size: .86em; font-variant-numeric: tabular-nums;
+    color: var(--fg-soft); background: var(--pill); border-bottom: none;
+  }
+  .chips a:hover { color: #fff; background: var(--accent); }
+  .empty { color: var(--muted); font-size: .86em; }
+
+  nav.back { margin-top: 3.4em; font-size: .9em; }
+</style>
+</head>
+<body>
+<p class="stamp">2026-12-17 11:16 更新 · 北京时间</p>
+<h1>每日简报 · 2026-12-17</h1>
+<h2>一句话</h2>
+<p><strong>G20 散场，中美各自把"合作"和"管制"同时往前推。</strong><br />
+特朗普在迈阿密把习近平安排在身边、办了私人晚宴，北京通报称达成"重要共识"；同一周，中国把机器狗、太阳能、生物制药、电池技术纳入出口管制，美国芯片管制未松。</p>
+<h2>今日主线</h2>
+<h3>发生了什么</h3>
+<p><strong>G20 峰会</strong>于特朗普位于<strong>迈阿密多拉尔</strong>的度假村举行两天后闭幕。特朗普在峰会期间始终把<strong>习近平</strong>安排在自己身旁，并为其举办私人晚宴；这是两人<strong>今年第四次</strong>会晤。北京通报称双方找到"正确相处之道"、达成"重要共识"。峰会期间<strong>普京</strong>以视频方式发表演说，称俄罗斯对与乌克兰和平持开放态度，欧洲领导人当场反驳；特朗普则称结束乌克兰战争"一个巴掌拍不响"。人工智能监管方面<strong>未出台新措施</strong>。峰会闭幕后，习近平是唯一留下的领导人。来源：<span class="src">来源：<a href="https://cn.nytimes.com/usa/20261216/g20-summit-trump-takeaways/?utm_source=RSS">纽约时报中文网</a> · <a href="https://www.bbc.com/zhongwen/articles/cm5y1nvp0l9go/trad?at_medium=RSS&amp;at_campaign=rss">BBC 中文</a> · <a href="https://www.npr.org/2026/12/16/g-s1-159548/up-first-newsletter-jesus-ochoa-alex-pretti-g20-russia-ukraine-howard-lutnick">NPR</a></span></p>
+<p>同期，中国出台出口管制措施，涵盖<strong>机器狗</strong>以及<strong>太阳能、生物制药、电池</strong>领域的尖端技术；美国方面对华芯片出口管制未放松。来源：<span class="src">来源：<a href="https://cn.nytimes.com/business/20261216/us-china-trade-war-chips-robots/?utm_source=RSS">纽约时报中文网</a></span></p>
+<h3>为什么重要</h3>
+<blockquote class="soi"><p>▍推断：<strong>峰会的"友好"和管制的"加码"是同一套动作的两面，不是矛盾。</strong> 双方都在把不可替代的环节攥在手里——美国攥芯片设计与设备，中国攥稀土加工、电池与机器人整机——然后在峰会上确认"分歧仍在但可以谈"。北京通报用"重要共识"这类措辞，实际是在为国内叙事提供缓冲；而真正的筹码交换发生在会场之外的技术清单上。这也解释了为什么 AI 监管在 G20 上毫无进展：谁都不愿在自己还没锁死优势之前先立规矩。</p>
+</blockquote>
+<h3>接下来看什么</h3>
+<ul>
+<li>中国出口管制清单的<strong>具体生效日期与许可口径</strong>是否公布</li>
+<li>美方是否对<strong>芯片出口管制</strong>作出任何书面调整</li>
+<li>特朗普涉台表态后，<strong>美国对台政策</strong>是否有正式文件跟进</li>
+<li>俄乌<strong>千人级换俘</strong>之后，美方是否推动下一轮谈判</li>
+</ul>
+<hr />
+<h2>国内</h2>
+<p><strong>① 中国 AI 企业仍不愿用国产芯片</strong></p>
+<p><span class="tag sig">单一来源</span>纽约时报中文网报道，美国收紧限制使中国企业更难获得芯片，但一些中国创业者表示，国产芯片虽成本更低，因设计与制造能力仍有差距，他们仍不愿使用本土替代品。来源：<span class="src">来源：<a href="https://cn.nytimes.com/business/20261217/china-nvidia-ai-chips/?utm_source=RSS">纽约时报中文网</a></span></p>
+<blockquote class="soq"><p>▍→ 国产替代的瓶颈是良率与工具链，不是价格。</p>
+</blockquote>
+<hr />
+<p><strong>② 中国把机器狗与电池技术纳入出口管制</strong></p>
+<p><span class="tag sig">单一来源</span>纽约时报中文网报道，中国出台出口管制措施，涵盖机器狗，以及太阳能、生物制药和电池领域的尖端技术。报道称中美正在多个产业设置壁垒，将供应链武器化。来源：<span class="src">来源：<a href="https://cn.nytimes.com/business/20261216/us-china-trade-war-chips-robots/?utm_source=RSS">纽约时报中文网</a></span></p>
+<blockquote class="soq"><p>▍→ 出口企业要多办一道许可，交付周期被拉长。</p>
+</blockquote>
+<hr />
+<p><strong>③ 甘肃会宁地震后增调千套救灾板房</strong></p>
+<p><span class="tag sig">单一来源</span>三部门向甘肃增调 <strong>1000 套</strong>救灾板房。报道提及甘肃会宁发生中强地震，震前白银市已为会宁 <strong>40.16 万人</strong>购买保险。来源：<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMickFVX3lxTE5UbEt4SDlkMlc1MVhJblJIZEtaLTRsdV9GTHNrVld6QnV3WmdRbDJKR3FZS2tsUXVaUDZ1YV82cjJ4a3FneDM1WFdISXBoU0pjQ3BxWkVTSl84WVRBc0s4d3k3czdLb1pGS3JFbU1iQWpTdw?oc=5">新浪财经</a></span></p>
+<blockquote class="soq"><p>▍→ 冬季安置成本高，保险前置能否兑现看理赔。</p>
+</blockquote>
+<hr />
+<p><strong>④ 海南自贸港发布封关一年成绩单</strong></p>
+<p><span class="tag sig">单一来源</span>新华网报道海南自贸港发布封关一年"成绩单"，同期《海南自由贸易港产业解读》出版发行，交通运输部南海航海保障中心加强自贸港水上交通安全保障。来源：<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQZnVXU3BzUDdjcWFSRFBqZ3FDRXUwdmREZk5wQVhMakxaWnJPNmFYcldqVEc1OVZZdHZIcE1qaXAwRXNSUEZxZW5QUXl3bUlaS19SdHRLNlY2QWVKVTVlWWM2R2lubVRIazVDbGNPNkE3SWY5enRmMVFVajQ4dHRyMjJ1OXdMWnQy?oc=5">新华网</a></span></p>
+<blockquote class="soq"><p>▍→ 封关红利是否落到企业，看下一季进出口数据。</p>
+</blockquote>
+<hr />
+<p><strong>⑤ 中央气象台预警中东部雨雪冰冻</strong></p>
+<p><span class="tag sig">单一来源</span>中央气象台预报今晚湖北、湖南、青海、甘肃、河北等地有中到大雪；上海、浙江、江苏、江西、广西、广东等地有中到大雨、局地暴雨。报道称新一轮雨雪冰冻过程来袭，中东部大部气温持续偏低，南方多地出现冻雨。来源：<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE1ibHd3bS0zcTRMa3QwcXpaNHpSbFZ2bTg2czlsVGxDa2VkVjdSNHh2ZzZsUU5ZejUwcWswV2JsX2xUNFB4Sk1LZnhFU1JsQjBfeDhyUmNYY0ZVZG80TzE4RA?oc=5">澎湃新闻</a></span></p>
+<blockquote class="soq"><p>▍→ 南方冻雨压高速与电网，返乡与物流先受影响。</p>
+</blockquote>
+<hr />
+<h2>国际</h2>
+<p><strong>⑥ 四名联合国维和人员在叙利亚南部被以军炮击身亡</strong></p>
+<p><span class="tag ev">已证实</span>以色列军方称，尼泊尔籍维和人员在戈兰高地一处联合国阵地遭炮火"误击"身亡。半岛电视台报道称以军对联合国设施的炮击造成 <strong>4 名</strong>尼泊尔维和人员死亡，引发对叙利亚维和任务前景的疑问。来源：<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/c6j9mkke711no?at_medium=RSS&amp;at_campaign=rss">BBC World</a> · <a href="https://www.aljazeera.com/video/newsfeed/2026/12/17/outrage-after-israeli-strike-on-un-facility-in-syria-kills-four?traffic_source=rss">半岛电视台</a></span></p>
+<blockquote class="soq"><p>▍→ 维和出兵国要重算风险，任务续期谈判更难。</p>
+</blockquote>
+<hr />
+<p><strong>⑦ 俄乌完成战争以来最大规模换俘</strong></p>
+<p><span class="tag ev">已证实</span>俄乌在<strong>白俄罗斯</strong>于周二至周三交换战俘，总数超过 <strong>2000 人</strong>，为战争爆发以来最大规模交换。美国特使<strong>库什纳</strong>与<strong>威特科夫</strong>到场见证。来源：<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/cwdr18prkzj2o?at_medium=RSS&amp;at_campaign=rss">BBC World</a> · <a href="https://www.npr.org/2026/12/16/nx-s1-6080847/russia-ukraine-prisoner-swap">NPR</a></span></p>
+<blockquote class="soq"><p>▍→ 换俘是唯一在跑的通道，谈判筹码先从这里试。</p>
+</blockquote>
+<hr />
+<p><strong>⑧ 古巴在美方压力下释放七百余名囚犯</strong></p>
+<p><span class="tag ev">已证实</span>古巴宣布圣诞节前释放 <strong>700 多名</strong>囚犯，反对派媒体称已释放者中包括部分政治犯。特朗普此前警告古巴"可能有事发生"，并称古巴政权"即将"倒台。来源：<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/cqvg200n0877o?at_medium=RSS&amp;at_campaign=rss">BBC World</a> · <a href="https://www.npr.org/2026/12/16/nx-s1-6081167/cuba-frees-700-prisoners-as-trump-turns-up-pressure">NPR</a></span></p>
+<blockquote class="soq"><p>▍→ 释放是换缓冲，哈瓦那在买时间而非转向。</p>
+</blockquote>
+<hr />
+<p><strong>⑨ 委内瑞拉赦免逾千名政治犯</strong></p>
+<p><span class="tag sig">单一来源</span>委内瑞拉临时领导人<strong>德尔西·罗德里格斯</strong>宣布总统赦免，涉及"约 <strong>1200 人</strong>"，包括政治犯；美国国务卿<strong>鲁比奥</strong>对释放表示欢迎。来源：<span class="src">来源：<a href="https://www.theguardian.com/world/2026/dec/15/venezuela-political-prisoners-presidential-pardon">卫报</a></span></p>
+<blockquote class="soq"><p>▍→ 赦免换的是制裁松动，看美方是否跟进。</p>
+</blockquote>
+<hr />
+<p><strong>⑩ 法国最高法院驳回勒庞贪腐案申诉</strong></p>
+<p><span class="tag sig">单一来源</span>法国最高法院驳回<strong>勒庞</strong>对贪腐案的上诉。勒庞表示愿意戴着"脚镣"参加竞选。来源：<span class="src">来源：<a href="https://www.aljazeera.com/news/2026/12/17/frances-top-court-rejects-marine-le-pens-graft-case-challenge?traffic_source=rss">半岛电视台</a></span></p>
+<blockquote class="soq"><p>▍→ 参选资格悬着，右翼阵营要准备备选人。</p>
+</blockquote>
+<hr />
+<p><strong>⑪ 安理会未能打破下任联合国秘书长僵局</strong></p>
+<p><span class="tag sig">单一来源</span>安理会周三进行意向性投票，未能打破下任联合国秘书长人选僵局，反映五个常任理事国之间的分歧。来源：<span class="src">来源：<a href="https://www.aljazeera.com/news/2026/12/17/security-council-fails-to-break-deadlock-over-next-un-secretary-general?traffic_source=rss">半岛电视台</a></span></p>
+<blockquote class="soq"><p>▍→ 五常互否，遴选会拖到明年，机构议程空转。</p>
+</blockquote>
+<hr />
+<h2>数据与日程</h2>
+<p><strong>⑫ 美国数据中心拟建 130 座燃气电厂</strong></p>
+<p><span class="tag sig">单一来源</span>卫报援引研究称，美国为满足 AI 数据中心用电，至少 <strong>130 座</strong>燃气电厂在建或规划，每年可能排放 <strong>8.64 亿吨</strong>温室气体，相当于德国的年排放量。来源：<span class="src">来源：<a href="https://www.theguardian.com/environment/2026/dec/16/us-datacenters-emissions-canada-germany">卫报</a></span></p>
+<blockquote class="soq"><p>▍→ 电力与环评审批成为 AI 扩张的实际上限。</p>
+</blockquote>
+<hr />
+<p><strong>⑬ 刚果（金）2025 年性暴力案件超 9 万起</strong></p>
+<p><span class="tag sig">单一来源</span>医师人权组织称，刚果（金）2025 年记录到超过 <strong>9 万起</strong>性暴力案件，诊所成为袭击目标。来源：<span class="src">来源：<a href="https://www.theguardian.com/global-development/2026/dec/15/survivors-struggle-to-find-help-as-sexual-violence-surges-in-drc-doctors-report">卫报</a></span></p>
+<blockquote class="soq"><p>▍→ 援助资金缺口直接决定幸存者能否就医。</p>
+</blockquote>
+<hr />
+<p><strong>⑭ 海地卡勒富尔清剿行动近 300 人死亡</strong></p>
+<p><span class="tag sig">单一来源</span>联合国人权事务负责人称，<strong>12 月 2 日至 10 日</strong>海地卡勒富尔针对犯罪团伙的安全行动中，记录到近 <strong>300 人</strong>死亡，涉及海地警察与萨尔瓦多士兵，行动方式受到质疑。来源：<span class="src">来源：<a href="https://www.theguardian.com/world/2026/dec/15/security-operation-against-haitian-gangs-kills-hundreds-carrefour">卫报</a></span></p>
+<blockquote class="soq"><p>▍→ 出兵国要面对问责，后续联合行动更难获批。</p>
+</blockquote>
+<hr />
+<h2>两个判断</h2>
+<h3>判断一 · 往回看（因果）</h3>
+<blockquote class="soi"><p>▍推断：<strong>这轮"峰会友好 + 管制加码"不是矛盾，是双方都在抢时间。</strong> 美国把芯片设计与设备攥在手里，中国把稀土加工、电池、机器人整机攥在手里，两边都清楚对方的替代周期以年计。所以峰会上可以办晚宴、可以称"重要共识"，因为真正的账在技术清单上算：谁先把自己的环节锁死，谁在下一轮谈判里就有定价权。北京通报用"正确相处之道"这类措辞，是在给国内叙事留缓冲，而不是宣告转向。AI 监管在 G20 上零进展，恰恰因为没人愿意在自己优势还没锁死前先立规矩。</p>
+</blockquote>
+<h3>判断二 · 往前看（预测）</h3>
+<blockquote class="soi"><p>▍推断：<strong>如果这轮出口管制是真执行而非表态，那么在 2027 年 3 月 31 日前，应该看到中国商务部或海关总署公布机器狗、电池技术的具体许可目录与生效日期，并出现首批被拒或延迟的出口许可案例。</strong> 若到期只有原则性声明而无许可目录，说明这批管制是谈判筹码而非产业政策，相关企业的交付周期不会真的被拉长。</p>
+</blockquote>
+<hr />
+<h2>纠偏</h2>
+<p>今日条目中，多条 Google News 聚合标题把"特朗普点名赖清德""泽连斯基驳斥特朗普"等表述并列，但均未给出可核查的原始文件或完整引述，<strong>未核实</strong>，故未写入正文。另，关于"以色列总理"的报道出现 <strong>Gadi Eisenkot</strong> 这一姓名，与常见认知不符，卡在未读原文，未采用。</p>
+<hr />
+<h2>本期未覆盖</h2>
+<ul>
+<li><strong>甘肃会宁地震的震级、伤亡与救援进展</strong>：仅有聚合标题，缺一级通报，不敢写具体数字。</li>
+<li><strong>中国稀土与机器人出口管制的法律依据与清单</strong>：条目只提到"出台措施"，未见文件号与生效日。</li>
+<li><strong>英伟达 CEO 黄仁勋国会闭门听证内容</strong>：单一来源转述，涉国家安全指控，未核实。</li>
+<li><strong>伊朗在霍尔木兹海峡扩大打击范围</strong>：仅见标题聚合，缺可核查的航运与油价数据。</li>
+</ul><nav class="back"><a href="../index.html">← 返回最新一期</a></nav>
+</body>
+</html>
