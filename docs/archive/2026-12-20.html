@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>每日简报 · 2026-12-20</title>
+<style>
+  :root {
+    --fg:#000000; --fg-soft:#141414; --bg:#ffffff; --muted:#5c5c60;
+    --line:#dcdcdf; --line-soft:#ededf0; --accent:#b3352b; --pill:rgba(120,120,128,.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg:#e9e9eb; --fg-soft:#c6c6ca; --bg:#111112; --muted:#8e8e93;
+      --line:#26262a; --line-soft:#1d1d20; --accent:#e37a6e; --pill:rgba(150,150,160,.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; padding: 26px 20px 76px; max-width: 720px;
+    background: var(--bg); color: var(--fg);
+    font: 16.5px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; padding: 22px 16px 64px; }
+  }
+  h1 {
+    font-size: 1.5em; font-weight: 700; line-height: 1.32;
+    letter-spacing: -.015em; margin: 0 0 .12em;
+  }
+  h2 {
+    position: relative;
+    font-size: .95em; font-weight: 650; letter-spacing: .1em; color: var(--fg-soft);
+    margin: 2.8em 0 1.05em; padding: 0 0 .5em .8em;
+    border-bottom: 1px solid var(--line);
+  }
+  h2::before {
+    content: ""; position: absolute; left: 0; top: .16em; bottom: .62em;
+    width: 3px; border-radius: 2px; background: var(--accent); opacity: .55;
+  }
+  h3 { font-size: 1.02em; font-weight: 650; margin: 1.7em 0 .55em; }
+  p { margin: 1.05em 0; }
+  li { margin: .55em 0; }
+  strong { font-weight: 650; }
+  a {
+    color: var(--accent); text-decoration: none;
+    border-bottom: 1px solid rgba(128,128,128,.34);
+  }
+  a:hover { border-bottom-color: var(--accent); }
+  blockquote {
+    margin: 1.2em 0; padding: .7em 1em; color: var(--fg-soft);
+    border-left: 3px solid var(--line); font-size: .95em;
+  }
+  /* 「> ▍→ 后果句」：黑色正文 + 红色竖线，从事实里跳出来 */
+  blockquote.soq {
+    margin: .85em 0 .2em; padding: .3em 0 .3em .95em;
+    border-left: 3px solid var(--accent);
+    color: var(--fg); font-size: .96em; line-height: 1.75; font-weight: 500;
+  }
+  blockquote.soq p { margin: .15em 0; }
+  /* 「> ▍推断」：整段推断，用不同底色再区分一层 */
+  blockquote.soi {
+    margin: .9em 0; padding: .85em 1em;
+    border-left: 3px solid #6b6b70; background: rgba(120,120,128,.07);
+    color: var(--fg); font-size: .96em; line-height: 1.78;
+  }
+  blockquote.soi p { margin: .3em 0; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
+  code {
+    background: var(--pill); padding: .12em .4em;
+    border-radius: 4px; font-size: .88em;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .9em; margin: 1.2em 0; }
+  th, td { border: 1px solid var(--line); padding: .5em .65em; text-align: left; vertical-align: top; }
+
+  /* 顶部时间戳 */
+  .stamp {
+    color: var(--muted); font-size: .78em; letter-spacing: .03em;
+    margin: 0 0 1.5em; display: flex; align-items: center; gap: .5em;
+  }
+  .stamp::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex: none;
+  }
+
+  /* 可信度标签 */
+  .tag {
+    display: inline-block; font-size: .75em; font-weight: 500; line-height: 1.6;
+    padding: .06em .5em; border-radius: 4px; margin-right: .45em;
+    vertical-align: .1em; white-space: nowrap;
+    background: var(--pill); color: var(--muted);
+  }
+  .tag.ev  { color: #2f7d4f; background: rgba(47,125,79,.13); }
+  .tag.off { color: #3a6ea5; background: rgba(58,110,165,.13); }
+  .tag.chk { color: #96660f; background: rgba(150,102,15,.15); }
+  @media (prefers-color-scheme: dark) {
+    .tag.ev  { color: #79d3a2; background: rgba(121,211,162,.15); }
+    .tag.off { color: #8dbdee; background: rgba(141,189,238,.15); }
+    .tag.chk { color: #e2b562; background: rgba(226,181,98,.16); }
+  }
+
+  /* 「→」后果句 */
+  .so {
+    display: block; margin: .55em 0 .15em; padding: .1em 0 .1em .8em;
+    border-left: 2px solid var(--accent);
+    color: var(--fg-soft); font-size: .95em; line-height: 1.7;
+  }
+
+  /* 新闻列表：去符号，用细分隔线 */
+  ul.news { list-style: none; padding: 0; margin: 0; }
+  ul.news > li {
+    margin: 0; padding: 1.1em 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  ul.news > li:first-child { border-top: none; padding-top: .15em; }
+  ul.news > li > p { margin: 0; }
+
+  /* 来源 */
+  .src {
+    display: block; margin-top: .55em;
+    font-size: .76em; color: var(--muted); letter-spacing: .03em;
+  }
+  .src a {
+    color: var(--muted); border-bottom: 1px dotted rgba(128,128,128,.45);
+  }
+  .src a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* 归档 */
+  nav.archive {
+    margin-top: 3.4em; padding-top: 1.4em;
+    border-top: 1px solid var(--line);
+  }
+  nav.archive h2 { margin: 0 0 .9em; border: none; padding: 0; }
+  .arcrow {
+    display: flex; align-items: baseline; gap: 1em;
+    padding: .55em 0; border-bottom: 1px solid var(--line-soft);
+  }
+  .arcrow:last-child { border-bottom: none; }
+  .ym { color: var(--muted); font-size: .8em; white-space: nowrap; min-width: 6.6em; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4em; }
+  .chips a {
+    display: inline-block; min-width: 2em; text-align: center;
+    padding: .06em .35em; border-radius: 5px;
+    font-size: .86em; font-variant-numeric: tabular-nums;
+    color: var(--fg-soft); background: var(--pill); border-bottom: none;
+  }
+  .chips a:hover { color: #fff; background: var(--accent); }
+  .empty { color: var(--muted); font-size: .86em; }
+
+  nav.back { margin-top: 3.4em; font-size: .9em; }
+</style>
+</head>
+<body>
+<p class="stamp">2026-12-20 09:57 更新 · 北京时间</p>
+<h1>每日简报 · 2026-12-20</h1>
+<h2>一句话</h2>
+<p><strong>美国国会以近乎一致票数推翻特朗普对爱泼斯坦档案法案的否决，同时通过禁售中国汽车至2042年的法案——总统的否决权第一次被公开顶回去。</strong><br />
+背景：同一周内，商务部长卢特尼克在参议院就英伟达芯片走私接受两党质询，把责任推给财政部和司法部。</p>
+<h2>今日主线</h2>
+<h3>发生了什么</h3>
+<p>美国国会罕见跨党派联手，近乎一致推翻特朗普对爱泼斯坦档案透明法案的否决，强制公开更多档案。商务部长卢特尼克同期在参议院银行委员会就英伟达先进AI芯片流入中国接受两党质询，称"走私总是会发生的"，并将监管迟缓归咎于财政部和司法部；他同时表示预计中国公民黄乐"很快"会被起诉，但司法部未确认。国会另通过法案，禁止中国汽车进口与销售至<strong>2042年</strong>，已送交特朗普签署。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/ck9q8832wzpro/trad?at_medium=RSS&amp;at_campaign=rss">BBC 中文</a> · <a href="https://cn.nytimes.com/usa/20261218/lutnick-nvidia-testimony-congress/?utm_source=RSS">纽约时报中文网</a> · <a href="https://www.bbc.com/zhongwen/articles/cm2kllw0702eo/trad?at_medium=RSS&amp;at_campaign=rss">BBC 中文</a></span></p>
+<h3>为什么重要</h3>
+<blockquote class="soi"><p>▍推断：<strong>这不是三条新闻，是一次权力校准。</strong> 爱泼斯坦档案的否决被推翻，说明共和党议员在"保护总统"和"保护自己不被选民追问"之间选了后者——档案一旦公开，谁在名单上、谁曾施压，都会变成2028年前的把柄。芯片质询则是另一条线：卢特尼克把责任推给财政部和司法部，等于承认出口管制在分销商环节是漏的，而国会两党都听懂了。禁售中国汽车至2042年，把一届政府的贸易政策锁成二十年法律，下一任总统想改也得先过国会。三件事的共同点：立法机构在把行政权的自由度往回拧。</p>
+</blockquote>
+<h3>接下来看什么</h3>
+<ul>
+<li>特朗普是否签署汽车禁售法案，以及签署日期</li>
+<li>爱泼斯坦档案实际公开的范围与删节比例</li>
+<li>司法部是否对黄乐正式提起指控，以及是否寻求引渡</li>
+<li>参议院银行委员会是否传唤财政部、司法部官员对质</li>
+</ul>
+<hr />
+<h2>国内</h2>
+<p><strong>① 四川盆地探明首个亿吨级页岩油田</strong></p>
+<p><span class="tag ev">已证实</span>多家媒体报道，四川盆地探明首个亿吨级页岩油田，复兴油田探明储量突破亿吨；另有报道称盆地内发现近<strong>3亿吨</strong>石油。统计口径与可采储量尚未见官方文件。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE1uaTY4XzFxbV9fWlJLNVAwNTNjTVA5RnFuNjZ2NFJzMU52OVMwSnVWQm5QZVdZOXpVLVZEcV9STC1NVWNXYnZ6a0ZraVRrUDlXbW05WlNtOHZIZV9LY0R5UHRFVQ?oc=5">四川新闻</a></span></p>
+<blockquote class="soq"><p>▍→ 页岩油开采成本高，先看中石化是否公布单井经济性。</p>
+</blockquote>
+<hr />
+<p><strong>② 许昆林当选辽宁省委书记</strong></p>
+<p><span class="tag ev">已证实</span>中国共产党辽宁省第十四次代表大会闭幕，许昆林当选省委书记；吴春耕、白英、王录卫、王永威履新省委常委，本溪市委书记王永威当选常委。新班子随后到反腐倡廉展览馆开展党性教育。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMickFVX3lxTE11VFotSjJGUl82RVRJSlRhVjd5R2w3amF5d3hhYVAzOUMzTmhVc01ObUp4SlJQTGNwU0dHQjMwOHZYMUhxekY4bHFGNDd3dUJnQXlTZUxXaEdKTjdCSmxQNFJTVmVBTUVEU1I0R3JkRjRwQQ?oc=5">人民网</a></span></p>
+<blockquote class="soq"><p>▍→ 辽宁换届完成，明年一季度项目审批节奏会先动。</p>
+</blockquote>
+<hr />
+<p><strong>③ 甘肃会宁地震灾后转入板房安置</strong></p>
+<p><span class="tag ev">已证实</span>甘肃会宁地震灾后重建推进，谢家岔村首批受灾群众入住过渡安置板房，当地保障安置群众饮水；震区风雪天气下救灾物资接力运输。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE9ZcEU0YU4wZ0ZVcjlxZW41bFFuUHV6NFpDaWo4Vm5Ka084RGU4SkJyel8yRFJCN0ZqU0FBNFFiMXZWY3VDeHBxYTVhZ1BmekJ0ZmlTVHBlaUEyN2RxQnd6TEh3X3RaOS1LZVA5UA?oc=5">中国之声</a></span></p>
+<blockquote class="soq"><p>▍→ 冬季板房取暖成本是下一道坎，看民政拨款何时到位。</p>
+</blockquote>
+<hr />
+<p><strong>④ 湖南764公里高速结冰、12个车站停运</strong></p>
+<p><span class="tag ev">已证实</span>低温雨雪冰冻天气致湖南<strong>764.3公里</strong>高速公路结冰，<strong>12个</strong>车站停运；当地用"高空哨兵"锁定<strong>29处</strong>冰雪险情，省委组织部称要把防灾作为检验换届后领导班子能力的"战场"。湖北多地紧急通知可临时停课。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMie0FVX3lxTFBkVDl6RS1odXh2QjZyQXVaN0pJVjhidG5QN0pQblR4UndQeGlVZ0pZUWVuZEl1VmdNSG1ONloxTS05MHNFVnRSaEY1a2lwOTg2RWZIUmVDYlF6TmxueFZhalZYdHBleUJxVHhkenlsWjc0Q0VnTmZ5bTFRMA?oc=5">湖南省人民政府</a> · <a href="https://news.google.com/rss/articles/CBMickFVX3lxTE02bEFSN3hUZzRyMFExaHpHUTlxMFI5Wi1jQ2U4eEJmcXRKRWI2d1RLSFJiWWNZYi1OeTJMdGpHV2J0aWk2TW1nZkZtUGtoT0hLMVpIVnBYNmg0UERaeS1FR1puOHQtbkVEV2l0aUI2Mm5Ddw?oc=5">新浪财经</a></span></p>
+<blockquote class="soq"><p>▍→ 高速封路直接压住跨省货运时效，生鲜价格先反应。</p>
+</blockquote>
+<hr />
+<p><strong>⑤ 《沙丘3》中国首映取消，发行方道歉</strong></p>
+<p><span class="tag ev">已证实</span>《沙丘3》中国首映礼取消，多地影院撤下提前场；发行方就服装设计师称男主角一套服装以达赖喇嘛为设计灵感的言论道歉，强调该言论不代表片方立场、电影不涉现实政治。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/c64gngz5l0d3o/trad?at_medium=RSS&amp;at_campaign=rss">BBC 中文</a> · <a href="https://www.bbc.co.uk/news/articles/c6y80857zv9no?at_medium=RSS&amp;at_campaign=rss">BBC World</a></span></p>
+<blockquote class="soq"><p>▍→ 好莱坞片方在华宣传预算会加一道"设计师背景审查"。</p>
+</blockquote>
+<hr />
+<h2>国际</h2>
+<p><strong>⑥ 美国人口增长率创纪录最低，迁出首超迁入</strong></p>
+<p><span class="tag ev">已证实</span>美国人口普查局数据显示，白宫打压移民的<strong>12个月</strong>期间，美国人口增长率创有纪录以来最低，出境人数首次超过入境人数。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/cm1wrrx3138go/trad?at_medium=RSS&amp;at_campaign=rss">BBC 中文</a></span></p>
+<blockquote class="soq"><p>▍→ 劳动力供给收缩，先传导到建筑与农业用工成本。</p>
+</blockquote>
+<hr />
+<p><strong>⑦ 欧盟对TikTok罚19亿欧元，要求改设计</strong></p>
+<p><span class="tag sig">单一来源</span>欧盟数字监管机构对TikTok开出<strong>19亿欧元</strong>（约<strong>20亿美元</strong>）创纪录罚款，要求移除无限滚动与自动播放等"成瘾性"设计。<span class="src">来源：<a href="https://www.npr.org/2026/12/17/g-s1-160040/eu-fines-tiktok">NPR World</a></span></p>
+<blockquote class="soq"><p>▍→ 产品改版成本落在欧洲团队，其他市场未必跟进。</p>
+</blockquote>
+<hr />
+<p><strong>⑧ 霍尔木兹以东两艘油轮爆炸，伊朗扩大海上打击</strong></p>
+<p><span class="tag sig">单一来源</span>伊朗称霍尔木兹海峡以东两艘油轮发生爆炸，另有一艘油轮触雷；有报道称至少<strong>8艘</strong>油轮遭袭，伊朗打击范围扩至海峡外锚泊船只。国际油价涨超<strong>3%</strong>，美油破<strong>80美元</strong>。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiSEFVX3lxTE5jVXF4ZWFON0pwZ3B3UVBjOVdRVlpXR3EzUFN3SDFZNGpZY3JpNXVuQWhDLXFWcGs5Y01keHVtNFhzQVU3OF80TQ?oc=5">财联社</a> · <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQQVVjUzNMajJNVk82NDdoVXRYNWlvRDJORGNHMzhMXzNjYnJ0VHF3dmlCWE5yekM3MjFLaTRzUm0zNkpkOWFyNnNxVllHZGNkallzem40NmNIMTgxYXlYcG1GN2F6aUtid01UT055akg1ajJCcUVLRUdobC16LW9yekxFSXFPRUVkQkxDRG9vNk1tc3c2aUUxeUl4VmxqcVhwNXc?oc=5">New York Post</a></span></p>
+<blockquote class="soq"><p>▍→ 中国是最大原油进口国，运费与保费先涨。</p>
+</blockquote>
+<hr />
+<p><strong>⑨ 日本防卫费创纪录4100亿美元，要求民众备战</strong></p>
+<p><span class="tag ev">已证实</span>日本宣布创纪录防卫支出，规模<strong>4100亿美元</strong>，并告知公民为冲突做准备；报道明确指向对中国的戒备。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxNaV9IQy1BVk1FMXNGTGZNcVhoZ09ESmEwQmc0RU9FMnp0dlJha3BNUWc1TmhPLUk0VndiM05UZUdyUEJWUlNCb1NaT3Ewd2JNdThrc1RnOW82T2VQTjMxQ0RpY0dyamNXdEhaN3BONHFvX2lGX2t3WDlnSlFUSlNST1NKWlF1UjBuSHNrRzdOU1Axbm11SGJIR2ExUFo1QkFaeElHRHI2ek42NVVpLW5MamI5S1RXMV82STVNVzZn?oc=5">The Guardian</a></span></p>
+<blockquote class="soq"><p>▍→ 东亚军备预算抬升，周边国家财政被迫跟注。</p>
+</blockquote>
+<hr />
+<p><strong>⑩ 法国部署7万警察应对生活成本抗议</strong></p>
+<p><span class="tag ev">已证实</span>法国部署<strong>7万</strong>警察应对高生活成本引发的抗议，多地数百人被捕；抗议蔓延全国。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxPU0xoN3lKUmVOaEdXc0J4MWN6bDI0ZllETEVGczhyajhMWnRUWGc5REpIUWEyVkhDNXRnN3ZpZjh5bUlLMzJCX2J1OHAzMlZZUGJCWnl2WWowZjNkd2RhSURzSTJaSUtMRDhwZ1ZVdG50eVRXcUlrenRzekV4Rm5rZ0xDX1hzRkVEMnRWSndtRk9Rb0lMQl9sWGtTNGF4bDZYSXpUZ1BkdDd1LXVBS1E?oc=5">The Washington Post</a></span></p>
+<blockquote class="soq"><p>▍→ 欧元区通胀预期再起，欧央行降息窗口收窄。</p>
+</blockquote>
+<hr />
+<p><strong>⑪ 菲律宾参议院判萨拉·杜特尔特不明财产罪成</strong></p>
+<p><span class="tag sig">单一来源</span>菲律宾参议员以弹劾法官身份裁定副总统萨拉·杜特尔特犯有不明财产罪，刑罚可至免职并永久禁止担任公职。<span class="src">来源：<a href="https://www.npr.org/2026/12/17/nx-s1-6082614/philippines-sara-duterte-guilty-impeachment-trial">NPR World</a></span></p>
+<blockquote class="soq"><p>▍→ 杜特尔特家族2028年布局被打断，南海议题少一个变量。</p>
+</blockquote>
+<hr />
+<h2>数据与日程</h2>
+<p><strong>⑫ 美国人口普查局：迁出移民首超迁入</strong></p>
+<p><span class="tag ev">已证实</span>过去<strong>12个月</strong>出境人数首次超过入境人数，人口增长率创有纪录以来最低。<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/cm1wrrx3138go/trad?at_medium=RSS&amp;at_campaign=rss">BBC 中文</a></span></p>
+<blockquote class="soq"><p>▍→ 看下月劳工统计局非农数据是否同步走弱。</p>
+</blockquote>
+<hr />
+<p><strong>⑬ 油价：美油破80美元，单日涨超3%</strong></p>
+<p><span class="tag sig">单一来源</span>霍尔木兹以东油轮遇袭后，国际油价涨超<strong>3%</strong>，美油突破<strong>80美元</strong>，黄金白银同步拉升。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiSEFVX3lxTE5jVXF4ZWFON0pwZ3B3UVBjOVdRVlpXR3EzUFN3SDFZNGpZY3JpNXVuQWhDLXFWcGs5Y01keHVtNFhzQVU3OF80TQ?oc=5">证券之星</a></span></p>
+<blockquote class="soq"><p>▍→ 国内成品油下一轮调价窗口大概率上调。</p>
+</blockquote>
+<hr />
+<p><strong>⑭ 日本北海道7.1级地震，海啸警报解除</strong></p>
+<p><span class="tag ev">已证实</span>北海道附近发生<strong>7.1级</strong>地震，海啸威胁已解除，日本发布大地震警戒；2026年日本三大地震分别落在三陆、熊本与北海道。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxOMWlqeDVGcmJXSkUzLXBJUjAzZ2VuQmV6RmxuZUEzZl8xV2haZjg2WTRaNHRKWEhNcXB1RHBwTmhLSHppWnFFS3RKN0JUaEtvaUJVeWhRODFiVVh4Mzdkamo5eGk0NERsdGV2RndjaHdRUWpPM3JwSkhOY2lTRVBCWA?oc=5">The Japan Times</a></span></p>
+<blockquote class="soq"><p>▍→ 半导体供应链的日本地震险报价会先动。</p>
+</blockquote>
+<hr />
+<h2>两个判断</h2>
+<h3>判断一 · 往回看（因果）</h3>
+<blockquote class="soi"><p>▍推断：<strong>爱泼斯坦档案的否决被推翻，触发条件不是道德，是选举日历。</strong> 共和党议员算的账很直接：档案迟早会公开，区别只在于是由总统挡下来、还是由国会放出来。挡下来，议员自己要在初选里解释"你为什么帮总统藏东西"；放出来，责任在司法部删节。所以"近乎一致"不是良心发现，是把风险从自己身上挪走。同一逻辑解释了卢特尼克的处境：他在参议院把芯片走私推给财政部和司法部，两党都不买账，因为议员要的不是追责某个人，而是一个可以写进法案的监管缺口。禁售中国汽车至2042年则是这套逻辑的产物——当行政权被认为不可靠，立法机构就用超长时限把政策钉死。</p>
+</blockquote>
+<h3>判断二 · 往前看（预测）</h3>
+<blockquote class="soi"><p>▍推断：<strong>如果国会这次推翻否决是真有约束力，那么在2027年3月31日前，应该看到司法部对黄乐正式提起刑事指控，并至少公开一份爱泼斯坦档案的删节说明。</strong> 若到期只有卢特尼克的口头预告而无起诉书，说明这场质询是表演，芯片管制的实际执行仍停在分销商自查。反向检验：若特朗普签署汽车禁售法案却在签署声明里附加"可豁免"条款，则2042年这个数字是政治姿态而非法律约束。</p>
+</blockquote>
+<hr />
+<h2>纠偏</h2>
+<p>今日条目中，四川页岩油田的"近3亿吨"与"亿吨级"两个数字来自不同媒体，统计口径（探明地质储量 vs 可采储量）未在条目中说明，本简报只采用"首个亿吨级"表述，未采信3亿吨。日本防卫费"4100亿美元"为报道原文数字，未与日本防卫省预算文件核对，读者引用时请注明来源为媒体报道。</p>
+<hr />
+<h2>本期未覆盖</h2>
+<ul>
+<li><strong>英伟达芯片走私的完整链条</strong>：条目只到卢特尼克证词与黄乐预告起诉，缺少分销商名单、走私路径与涉案金额，不敢写。</li>
+<li><strong>塞尔维亚军工厂爆炸与俄情报机构关联</strong>：条目为转述（"纽时：俄罗斯军事情报机构所为"），美方说法未获独立核实，卡在未读原文。</li>
+<li><strong>以色列反政府抗议与内塔尼亚胡角色</strong>：条目称内塔尼亚胡向抗议者讲话、呼吁推翻艾森科特政府，但政府组成与抗议诉求的因果链信息不足。</li>
+<li><strong>尼泊尔、叙利亚要求就维和人员遇袭追责</strong>：仅有标题级信息，缺少联合国调查进展。</li>
+</ul>
+<hr />
+<h2>本周对账</h2>
+<p>本周为首次运行，无往期可对账。</p>
+<hr />
+<h2>本周一件事</h2>
+<p><strong>美国国会推翻总统否决，这件事的真正看点不在爱泼斯坦，在"否决权还管不管用"。</strong></p>
+<p>先把事实摆清楚：国会以近乎一致的票数推翻了特朗普对爱泼斯坦档案透明法案的否决。这在程序上不罕见——推翻否决只需要两院各三分之二——但在政治上极罕见，因为它意味着本党议员公开站到了总统对面。同一周，商务部长卢特尼克在参议院银行委员会就英伟达芯片流入中国接受两党质询，他的辩护是"走私总是会发生的"，并把监管迟缓推给财政部和司法部。国会还通过了禁售中国汽车至2042年的法案。</p>
+<p>（判断）这三件事要放在一起看，才看得出机制。美国行政权在过去几年里被反复用来做两件事：一是用否决权挡住自己不想公开的信息，二是用出口管制和关税做对外施压。国会的反应不是逐条反对，而是换一种工具：把政策写进法律，把时限拉到二十年，把公开义务变成法定义务。否决权只能挡一次，法律能挡很多次——这是立法机构对行政权扩张的标准回应。</p>
+<p>争议在哪里？第一，档案公开的删节权仍在司法部手里，"强制公开"和"实际公开"之间有一道很宽的缝。第二，芯片管制的执行缺口是结构性的：条目里提到，两年前英特尔等公司就因疏于审计分销商被国会质询，但许多大型芯片制造商至今没有在最高管理层设合规官，也没有企业因疏漏受罚。卢特尼克把责任推给财政部和司法部，恰恰说明这个缺口没人认领。第三，禁售中国汽车至2042年，把一届政府的贸易判断锁成二十年法律，代价是下一任政府失去谈判筹码——如果中美在2030年代需要做交易，这条法律会先卡住自己。</p>
+<p>（判断）我的判断是：这一周真正被测试的不是特朗普的个人权威，而是"国会是否愿意为长期政策承担短期政治成本"。爱泼斯坦档案的投票成本低——投赞成票可以包装成"支持透明"；芯片质询的成本中等——要得罪金主；汽车禁售的成本最高——要面对车企游说。三件事的票数差异，会比任何评论都更能说明问题。对一名中国大学生来说，最直接的传导是：如果芯片管制的执行真的收紧，国内AI算力采购的渠道成本会上升，而这类成本最终会体现在你用的模型调用价格和实习岗位的招聘节奏上。</p><nav class="back"><a href="../index.html">← 返回最新一期</a></nav>
+</body>
+</html>
