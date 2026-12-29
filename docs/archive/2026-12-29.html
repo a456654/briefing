@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>每日简报 · 2026-12-29</title>
+<style>
+  :root {
+    --fg:#000000; --fg-soft:#141414; --bg:#ffffff; --muted:#5c5c60;
+    --line:#dcdcdf; --line-soft:#ededf0; --accent:#b3352b; --pill:rgba(120,120,128,.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg:#e9e9eb; --fg-soft:#c6c6ca; --bg:#111112; --muted:#8e8e93;
+      --line:#26262a; --line-soft:#1d1d20; --accent:#e37a6e; --pill:rgba(150,150,160,.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto; padding: 26px 20px 76px; max-width: 720px;
+    background: var(--bg); color: var(--fg);
+    font: 16.5px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; padding: 22px 16px 64px; }
+  }
+  h1 {
+    font-size: 1.5em; font-weight: 700; line-height: 1.32;
+    letter-spacing: -.015em; margin: 0 0 .12em;
+  }
+  h2 {
+    position: relative;
+    font-size: .95em; font-weight: 650; letter-spacing: .1em; color: var(--fg-soft);
+    margin: 2.8em 0 1.05em; padding: 0 0 .5em .8em;
+    border-bottom: 1px solid var(--line);
+  }
+  h2::before {
+    content: ""; position: absolute; left: 0; top: .16em; bottom: .62em;
+    width: 3px; border-radius: 2px; background: var(--accent); opacity: .55;
+  }
+  h3 { font-size: 1.02em; font-weight: 650; margin: 1.7em 0 .55em; }
+  p { margin: 1.05em 0; }
+  li { margin: .55em 0; }
+  strong { font-weight: 650; }
+  a {
+    color: var(--accent); text-decoration: none;
+    border-bottom: 1px solid rgba(128,128,128,.34);
+  }
+  a:hover { border-bottom-color: var(--accent); }
+  blockquote {
+    margin: 1.2em 0; padding: .7em 1em; color: var(--fg-soft);
+    border-left: 3px solid var(--line); font-size: .95em;
+  }
+  /* 「> ▍→ 后果句」：黑色正文 + 红色竖线，从事实里跳出来 */
+  blockquote.soq {
+    margin: .85em 0 .2em; padding: .3em 0 .3em .95em;
+    border-left: 3px solid var(--accent);
+    color: var(--fg); font-size: .96em; line-height: 1.75; font-weight: 500;
+  }
+  blockquote.soq p { margin: .15em 0; }
+  /* 「> ▍推断」：整段推断，用不同底色再区分一层 */
+  blockquote.soi {
+    margin: .9em 0; padding: .85em 1em;
+    border-left: 3px solid #6b6b70; background: rgba(120,120,128,.07);
+    color: var(--fg); font-size: .96em; line-height: 1.78;
+  }
+  blockquote.soi p { margin: .3em 0; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
+  code {
+    background: var(--pill); padding: .12em .4em;
+    border-radius: 4px; font-size: .88em;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .9em; margin: 1.2em 0; }
+  th, td { border: 1px solid var(--line); padding: .5em .65em; text-align: left; vertical-align: top; }
+
+  /* 顶部时间戳 */
+  .stamp {
+    color: var(--muted); font-size: .78em; letter-spacing: .03em;
+    margin: 0 0 1.5em; display: flex; align-items: center; gap: .5em;
+  }
+  .stamp::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex: none;
+  }
+
+  /* 可信度标签 */
+  .tag {
+    display: inline-block; font-size: .75em; font-weight: 500; line-height: 1.6;
+    padding: .06em .5em; border-radius: 4px; margin-right: .45em;
+    vertical-align: .1em; white-space: nowrap;
+    background: var(--pill); color: var(--muted);
+  }
+  .tag.ev  { color: #2f7d4f; background: rgba(47,125,79,.13); }
+  .tag.off { color: #3a6ea5; background: rgba(58,110,165,.13); }
+  .tag.chk { color: #96660f; background: rgba(150,102,15,.15); }
+  @media (prefers-color-scheme: dark) {
+    .tag.ev  { color: #79d3a2; background: rgba(121,211,162,.15); }
+    .tag.off { color: #8dbdee; background: rgba(141,189,238,.15); }
+    .tag.chk { color: #e2b562; background: rgba(226,181,98,.16); }
+  }
+
+  /* 「→」后果句 */
+  .so {
+    display: block; margin: .55em 0 .15em; padding: .1em 0 .1em .8em;
+    border-left: 2px solid var(--accent);
+    color: var(--fg-soft); font-size: .95em; line-height: 1.7;
+  }
+
+  /* 新闻列表：去符号，用细分隔线 */
+  ul.news { list-style: none; padding: 0; margin: 0; }
+  ul.news > li {
+    margin: 0; padding: 1.1em 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  ul.news > li:first-child { border-top: none; padding-top: .15em; }
+  ul.news > li > p { margin: 0; }
+
+  /* 来源 */
+  .src {
+    display: block; margin-top: .55em;
+    font-size: .76em; color: var(--muted); letter-spacing: .03em;
+  }
+  .src a {
+    color: var(--muted); border-bottom: 1px dotted rgba(128,128,128,.45);
+  }
+  .src a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* 归档 */
+  nav.archive {
+    margin-top: 3.4em; padding-top: 1.4em;
+    border-top: 1px solid var(--line);
+  }
+  nav.archive h2 { margin: 0 0 .9em; border: none; padding: 0; }
+  .arcrow {
+    display: flex; align-items: baseline; gap: 1em;
+    padding: .55em 0; border-bottom: 1px solid var(--line-soft);
+  }
+  .arcrow:last-child { border-bottom: none; }
+  .ym { color: var(--muted); font-size: .8em; white-space: nowrap; min-width: 6.6em; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4em; }
+  .chips a {
+    display: inline-block; min-width: 2em; text-align: center;
+    padding: .06em .35em; border-radius: 5px;
+    font-size: .86em; font-variant-numeric: tabular-nums;
+    color: var(--fg-soft); background: var(--pill); border-bottom: none;
+  }
+  .chips a:hover { color: #fff; background: var(--accent); }
+  .empty { color: var(--muted); font-size: .86em; }
+
+  nav.back { margin-top: 3.4em; font-size: .9em; }
+</style>
+</head>
+<body>
+<p class="stamp">2026-12-29 12:39 更新 · 北京时间</p>
+<h1>每日简报 · 2026-12-29</h1>
+<h2>一句话</h2>
+<p><strong>美军对古巴哈瓦那军事设施发动打击，古巴宣布断交；同日特朗普拒签AI芯片出口管制法案，但法案仍将生效。</strong><br />
+两件事都指向同一件事：华盛顿在同时用军事和出口管制两套工具，而两套工具的成本都落在第三方身上。</p>
+<h2>今日主线</h2>
+<h3>发生了什么</h3>
+<p>特朗普称美军在其指示下对古巴哈瓦那港一处军事设施和海军造船厂发动"精确打击"，称摧毁了古巴"数量相当庞大"的武器，目标是消除古巴的"进攻性无人机和导弹项目"。古巴宣布与美国断交，古巴国家主席称古巴无意军事升级但将捍卫国家。特朗普称"我们还没完"，并援引门罗主义为行动辩护，拒绝排除进一步行动。民主党人强烈反对，法国、墨西哥、巴西等美国盟友与地区大国均表示谴责；澳大利亚总理阿尔巴尼斯表示不支持，但拒绝用"谴责"一词。中国外长王毅表示反对美国任意对古巴使用武力。特朗普还指控古巴资助"黑人的命也是命"抗议。来源：<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/cq622ekp6e36o/trad?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://cn.nytimes.com/world/20261228/heres-the-latest/?utm_source=RSS">纽约时报</a> · <a href="https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike">卫报</a> · <a href="https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike">NPR</a> · <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFA0RXQxYjFDNEZIMGpia1ZwNDZidXZPMUN1Z3dSVGxYMTJYUnN6bFRXQmRBWC1wVmswNTRxbkhnNlVhcHA1SkxlODBsR1VlWTljUVAyVlpZUlNrcWZxNUZUOXdXLTE4NDBRMmJPaFpNcGpjZE1CZ0E?oc=5">央广网/Google News</a></span></p>
+<h3>为什么重要</h3>
+<blockquote class="soi"><p>▍推断：<strong>这次打击的约束不在古巴的军力，而在美国国内的政治日历。</strong> 特朗普自今年1月起对古巴实施燃料封锁，已造成停电与食品短缺；军事打击是封锁的升级版，而非替代品。真正在算的账是：佛罗里达古巴裔选民、民主党人的反对、以及"门罗主义"这个可反复引用的法理外壳。对第三方而言，关键不是古巴能否反击——它不能——而是"美国可以任意对一国使用武力且不提供公开证据"这件事，会不会被复制到别处。中国、俄罗斯、伊朗被点名为"收到通知"的对象，这才是外溢成本所在。</p>
+</blockquote>
+<h3>接下来看什么</h3>
+<ul>
+<li>古巴是否向联合国安理会提出正式议程请求，以及中俄是否推动表决</li>
+<li>美国是否公布古巴"进攻性无人机与导弹项目"的证据</li>
+<li>拉美国家（墨西哥、巴西、哥伦比亚）是否从"谴责"升级为具体外交动作</li>
+<li>亚洲股市已"无视"此次打击，看能源与航运保险价格是否跟进</li>
+</ul>
+<hr />
+<h2>国内</h2>
+<p><strong>① 中办印发哲学社会科学"十五五"规划</strong></p>
+<p>中共中央办公厅印发《国家哲学社会科学发展"十五五"规划》。这是"十五五"开局阶段首个由中办印发的社科领域专项规划，具体条目与经费安排未在摘要中披露。来源：<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiakFVX3lxTFBpLVBaN0lhUlVLZVJZYnlpU1RNNzJMeENPcTVOV2NDT0llUDJXQ2dxVnlGcnlNYWQ0eERzWFRmcHk5ZlRvb1BaOW8zV1FnUTF1dmRaRUNoQllYR3JZWFVSTjcxNWtxS3djRFE?oc=5">中国共产党新闻网/Google News</a></span></p>
+<blockquote class="soq"><p>▍→ 高校社科课题申报口径与经费盘子将随之调整。</p>
+</blockquote>
+<hr />
+<p><strong>② 财政部列出2027年十项重点工作</strong></p>
+<p>财政部公布2027年十项重点工作，摘要显示方向为扩内需、惠民生、化债。同期报道提到"财政部扩支出后施工方回款为何仍慢"，指向资金到位与拨付环节的落差。来源：<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE9iNlkyRGphRGZ4cU9YdlVCT3ZaTWYwYnRBQko4OXhTYUg0TkkxRVR0N0dKWUlxd2xhelJuT05qUERTeFg2YVdJTGhvY0p3X1lCdVpVc1RjTEZJdnZ6bDh4dDNKVjdFUQ?oc=5">东方财富/Google News</a></span></p>
+<blockquote class="soq"><p>▍→ 地方项目回款速度是检验扩支出真假的第一个指标。</p>
+</blockquote>
+<hr />
+<p><strong>③ 南阳原市长路红卫被"双开"</strong></p>
+<p>河南省南阳市委原副书记、市政府原市长路红卫被开除党籍和公职。通报由河南省纪委监委发布，具体违纪事实未在摘要中列出。来源：<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiTEFVX3lxTFBia2owd1gycjJKYXl0SGg0elJiX0FKS2doRDN1RnZlM1RleThEeVR4aXpHNmxIYzdNdmgyd1pXcDBpMzM2Y0pOaEdXZ2M?oc=5">凤凰网/Google News</a></span></p>
+<blockquote class="soq"><p>▍→ 地级市主官落马后，本地城投与土地出让节奏会先停摆。</p>
+</blockquote>
+<hr />
+<p><strong>④ 人大常委会审议国有资产法草案</strong></p>
+<p>十四届全国人大常委会第二十六次会议在京举行，审议国有资产法草案、刑事诉讼法修正草案等，赵乐际主持。刑诉法修正草案二审稿拟完善"查扣冻"检察监督，并明确延长拘留期限情形。来源：<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTFBlOUNyOXJyZ3hTNmJDNUZlQ3pzQVVLbEtEZnZ1ak05aXp5MzVDM01xVm1PNWxDUUhjZVpHZEUyZTRPdnUyNVF1TV91eEtKdThjVUE?oc=5">搜狐/Google News</a></span></p>
+<blockquote class="soq"><p>▍→ 涉企案件"查扣冻"的边界一旦收紧，民企现金流压力会缓一档。</p>
+</blockquote>
+<hr />
+<p><strong>⑤ 李强出席澜湄合作领导人会议</strong></p>
+<p>李强出席澜沧江—湄公河合作第五次领导人会议，并分别会见泰国总理阿努廷、越南总理黎明兴、老挝总理沙伦赛、缅甸总统敏昂莱；主持中柬泰三方领导人会晤，三方发表"桂林共识"。阿努廷称中泰柬下周商讨泰柬边境持久和平。来源：<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFBXeVhnNVlzbzltYXhPbTVTQ2FQT2lfWlZmZzZOcjcxVDNNV0NDTVFKY1pQeTRRTkx0cVJTcXNCX2wxMlIxWXdwMDNmYmNfZEMtNGVtcVNwdC05X3FSeHRrTVhBVmNtbzhROFhRbWp0OA?oc=5">人民网/Google News</a> · <a href="https://news.google.com/rss/articles/CBMid0FVX3lxTFBQVHN2SUJkcXpCMi1KY3MtY0t3MmwwZmxzU09udUs5aktFeHJZMkxZa0lNTHdIOGhrQ0QwbGE4YjV5SzlldlU0bnVRODN6R29TQllfMFBKV3FqaVBydmpJbTFoai1QWS1YZ3VrVnBob0FOWWJZUnNr?oc=5">新华网/Google News</a></span></p>
+<blockquote class="soq"><p>▍→ 泰柬边境若降温，中资在柬泰的园区与物流项目才敢续投。</p>
+</blockquote>
+<hr />
+<h2>国际</h2>
+<p><strong>⑥ 特朗普拒签AI芯片管制法案</strong></p>
+<p>特朗普称不会签署已获两党压倒性多数通过的人工智能芯片出口管制法案，理由是法案"没有必要"且会严重损害与中国的关系；但他允许法案在不经其签署的情况下继续推进，预计仍将生效成法。北京已谴责该立法并誓言反制。来源：<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/cvj665w798g7o/trad?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://cn.nytimes.com/usa/20261228/trump-says-he-will-not-sign-ai-chip-bills/?utm_source=RSS">纽约时报</a></span></p>
+<blockquote class="soq"><p>▍→ 法案照常生效，但执行力度取决于白宫，出口商多了一层不确定性。</p>
+</blockquote>
+<hr />
+<p><strong>⑦ 新加坡起诉Megaspeed涉芯片走私</strong></p>
+<p>新加坡检方对Megaspeed提起刑事诉讼，指控其与另一家公司合谋"非法转移"装有英伟达芯片的服务器，涉案金额超<strong>1.6亿美元</strong>。这是新加坡首次就英伟达芯片丑闻起诉该公司，标志其在打击美国技术转移方面行动升级。来源：<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/cmy00p53r1nko/trad?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://cn.nytimes.com/business/20261229/singapore-megaspeed-charges/?utm_source=RSS">纽约时报</a></span></p>
+<blockquote class="soq"><p>▍→ 东南亚转运通道被点名，经新加坡中转的服务器报价会上涨。</p>
+</blockquote>
+<hr />
+<p><strong>⑧ 特朗普称台湾是中国一部分，台方驳斥</strong></p>
+<p>特朗普在谈及芯片法案时将台湾表述为中国的一部分。台湾外交部予以驳斥，称台湾和北京"互不隶属"，并表示该言论无助于台北与华盛顿之间的合作。来源：<span class="src">来源：<a href="https://cn.nytimes.com/world/20261229/taiwan-trump-china-chips/?utm_source=RSS">纽约时报</a></span></p>
+<blockquote class="soq"><p>▍→ 台方对美游说成本上升，军售与经贸谈判的筹码被压缩。</p>
+</blockquote>
+<hr />
+<p><strong>⑨ 塞尔维亚学生运动候选人当选总统</strong></p>
+<p>塞尔维亚学生运动"学生名单"候选人Radomir Saičić以<strong>83.7%</strong>的得票率赢得总统选举（民调机构CRTA初步数据）。这是学生主导运动首次拿下总统职位。来源：<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxPUnJ3aXA2dDNyRWlUTHVlT1NYeGFRT3l6WGNNRFFRY2UxZUthR2dUbVRlS19ES2dXbFZKLVI0ZjVBenJyMk9iQ2RIeUZpNnNqWWhoQXc1VWd6YUdKdGlVTC12dlhMN2ZtNGRIeDZPSDM1QkNZTEtXMVNfTXJtbl9WVU5jZHAtNUhlMGVDUGg0NUtfcHIzT1J1VUlLemRwS3lrRWZla2lscnlJc2NhX0FsNExxSnDSAboBQVVfeXFMUDNhdVd3cXd0c1MyT2NRamlfa2MyY3BjSm5mOVRlYUdhNHBDaEZBZDNVY0hkeDh5QzFmSFRaX3ltZWJMOFNUTHZ4YTN5TG9oM2lrZTZTRENtc28xVGx0XzdYai1hRldfR2dyejhiWm45Qmo5Q3lnNzhsWnd6ckxpSlpQSjF3a2g4N0prYWdhOVJkN1NpbklqaFB6UGxSQjd1X0lUU05vekxsU2Zwc2NXUzdnam81ZjdWdXdR?oc=5">半岛电视台/Google News</a></span></p>
+<blockquote class="soq"><p>▍→ 塞尔维亚对俄立场可能松动，巴尔干能源与军购合同要重谈。</p>
+</blockquote>
+<hr />
+<p><strong>⑩ 苏丹宣布埃塞俄比亚为"侵略国"</strong></p>
+<p>苏丹指控埃塞俄比亚卷入其内战，宣布埃塞为"侵略国"，称准军事组织从埃塞境内发动跨境袭击，数千人从Gallabat逃离。联合国秘书长警告，若苏丹、埃塞及地区力量不停止敌对行动，将产生"毁灭性后果"。来源：<span class="src">来源：<a href="https://www.aljazeera.com/news/2026/12/29/thousands-flee-sudan-border-fighting-as-ethiopia-tensions-rise?traffic_source=rss">半岛电视台</a> · <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxPQjNkeWJDSGtBZmplSXdjLVk2el9VOXFna0YxTXExNE5NR2ZRbjJST2hyYWIzTEZwN3hzYi1sVjlJY3JMZzVkZkRfYk5TSTM4NnhrRE1Cb2RNb0NwQV9MTEVYbnRERElyUmdROVFFUHF2VFdrQS1GLUhKeXpXTHpCVGVJc0tTTVFLdWNZMzdROEQ2WUZYQi1ISzI0X1YwZzFWUW1YZzdWemVXV1hMZEg4TUJn0gG3AUFVX3lxTE5Qa2pGaV95MXZyNjJWR043SlVsV1RuQ2UxR1FMZXc2ckl1T0FWdmxaMHBXaUpjRWI4ZFdHem1DOGMtaWNFREFhUkt1QUVTUlRMaGxLUUhMczBvNXZIZzZkMnZMeDNpejZoZ2ZRNGNFdzhuNnBPSWp1VklLUEVfMjhHSVhGU3VLYmFWVng0MWQ2MnVVRXBlTnRiVkF3Y19udDF2Yy1NdENHRTJXaVBVaHN0dFhrOTg3QQ?oc=5">半岛电视台/Google News</a></span></p>
+<blockquote class="soq"><p>▍→ 红海—亚丁湾航线风险溢价再起，中资在苏丹的油气资产承压。</p>
+</blockquote>
+<hr />
+<p><strong>⑪ 以色列击杀真主党指挥官</strong></p>
+<p>以色列对真主党一名指挥官实施打击并将其击杀，葬礼随后举行。报道称这是Gadi Eisenkot本月出任总理以来以色列对真主党最重大的一次袭击，外界担忧战事重启。来源：<span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxQMXpXLVpOQjhnQlBjdlFRdHNSQ0xfeGV0RkRwVER5c1NSS3hzYWZ1RHFtYmV6Q1ZpTkhxUU4zRTg4aVcwSXd6X1NVTnpUanJBYUFFWUZLaXlpY3ZMZ2NFX1FWMDNMWHJCZzk5VldNYjhENjF0cnNBYXpEeVAxNEJldGw5Wi1Ya1FnMEpLN09CYjRNZDVCUHN1MEtPelNiVS03ckhhZHM3OUJwVFp2ZURFaEVvXzk?oc=5">彭博/Google News</a></span></p>
+<blockquote class="soq"><p>▍→ 黎以边境若再开火，地中海东岸航运保险与油价先动。</p>
+</blockquote>
+<hr />
+<h2>数据与日程</h2>
+<p><strong>⑫ 亚洲股市无视古巴打击走高</strong></p>
+<p>日本、韩国、台湾、香港股市上涨，投资者未理会美国打击古巴的后续影响。来源：<span class="src">来源：<a href="https://www.aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba?traffic_source=rss">半岛电视台</a></span></p>
+<blockquote class="soq"><p>▍→ 市场把古巴当成局部事件，若油价不动，这个定价就成立。</p>
+</blockquote>
+<hr />
+<p><strong>⑬ 美国民众防卫台湾意愿下降</strong></p>
+<p>数据显示，今年美国民众支持直接介入潜在台海冲突的比例下降，整体支持度仍高，专家归因于"冲突疲劳"。来源：<span class="src">来源：<a href="https://www.npr.org/2026/12/28/nx-s1-6085695/poll-americans-support-for-u-s-involvement-in-china-taiwan-conflict-has-dropped">NPR</a></span></p>
+<blockquote class="soq"><p>▍→ 台北对"美国会来"的假设要打折，防务预算自主性压力上升。</p>
+</blockquote>
+<hr />
+<p><strong>⑭ 喜马拉雅雨雪创纪录，48小时12死</strong></p>
+<p>过去<strong>48小时</strong>喜马拉雅地区至少<strong>12人</strong>死亡，降雪与降雨量创新高，专家将降水增加归因于厄尔尼诺。同期玻利维亚热浪致<strong>13人</strong>死亡，气温达<strong>40℃</strong>。来源：<span class="src">来源：<a href="https://www.bbc.com/zhongwen/articles/cmzxxk3yw3r4o/trad?at_medium=RSS&amp;at_campaign=rss">BBC</a> · <a href="https://www.bbc.co.uk/news/articles/c3y0085rxvlko?at_medium=RSS&amp;at_campaign=rss">BBC</a></span></p>
+<blockquote class="soq"><p>▍→ 南亚与安第斯山区的水电与公路维护预算要提前追加。</p>
+</blockquote>
+<hr />
+<h2>两个判断</h2>
+<h3>判断一 · 往回看（因果）</h3>
+<blockquote class="soi"><p>▍推断：<strong>古巴这一击不是"安全理由"驱动的，是封锁失效后的补刀。</strong> 美国自<strong>1月</strong>起对古巴实施燃料封锁，结果是停电与食品短缺，但政权没有垮——封锁能制造痛苦，不能制造更替。于是军事打击成了同一目标的第二手段，而"消除进攻性无人机与导弹项目"这个理由至今没有公开证据支撑，连《卫报》的分析都指出哈瓦那并不构成迫在眉睫的威胁。各方真正在算的账：特朗普算的是佛罗里达古巴裔选民的动员效应与"门罗主义"这个可反复引用的法理外壳；民主党算的是"未经国会授权的战争"这个攻击点；拉美国家算的是自己会不会是下一个。古巴算的只有一件事——拖到国际压力生效。</p>
+</blockquote>
+<h3>判断二 · 往前看（预测）</h3>
+<blockquote class="soi"><p>▍推断：<strong>如果芯片法案真的生效且白宫不阻挠执行，那么在2027年3月31日之前，应该看到至少一家经新加坡或马来西亚中转的服务器贸易商被追加起诉或主动停业。</strong> 检验点很具体：新加坡检方对Megaspeed的<strong>1.6亿美元</strong>案是否在三个月内出现第二家被告，以及英伟达是否在下一份季报中披露对超微电脑相关渠道的合规整改。若到期只有听证会而无新案、且英伟达未改渠道表述，说明这轮执法是象征性的，出口管制的实际约束力低于法案文本。</p>
+</blockquote>
+<hr />
+<h2>纠偏</h2>
+<ul>
+<li>特朗普称古巴资助"黑人的命也是命"抗议与明尼苏达州骚乱（），目前<strong>未核实</strong>：无任何证据材料公开，卡在"只有当事方口头指控"这一步。<span class="src">来源：<a href="https://www.aljazeera.com/video/newsfeed/2026/12/29/trump-blames-cuba-for-funding-black-lives-matter-protests?traffic_source=rss">半岛电视台</a></span></li>
+<li>特朗普称打击旨在消除古巴"进攻性无人机和导弹项目"（），<strong>未核实</strong>：报道明确称没有公开证据证明古巴打算利用遇袭设施攻击美国。<span class="src">来源：<a href="https://cn.nytimes.com/world/20261229/cuba-us-attack-strikes/?utm_source=RSS">纽约时报</a></span></li>
+<li>普京承认俄导弹"非蓄意"进入芬兰领空并道歉（），<strong>官方口径</strong>：仅俄方声明，芬兰方面与北约的定性未在条目中给出。<span class="src">来源：<a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE95WFBkdEJvNi1SemoxTFItbUlfS3dnOXk2czJoOGNybVNiWnpYSzF3ZVJUdFhDMXdtSnhwWFM3Mi1HZHA5QkptTzdSbkR3WXFJUGc?oc=5">第一财经/Google News</a> · <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxNWWZoZ1pWZThpV09ZWmxxdTB0azBGdmd6dGJmdU16QldhVG0tcVJ4YTl3NVd2WnRwM05qTFQzdFFyTy1mYzA5ZjJXMmRmNXZsaTdWc1dKLWRnOGNYZnYzSGZvYlkyWFdRbmJkcTlpZTM5R05ORVVBcTk2QmdaQWRaaTN6VXhRZXE1cmdleTZXNXNyUQ?oc=5">AP/Google News</a></span></li>
+</ul>
+<hr />
+<h2>本期未覆盖</h2>
+<ul>
+<li><strong>中国11月工业企业利润与全年GDP初步核算</strong>：条目中无任何相关数据，无法判断"十五五"开局年的增长底数。</li>
+<li><strong>中央经济工作会议对2027年的具体部署</strong>：仅见财政部十项重点工作，会议本身的口径未出现在条目中。</li>
+<li><strong>美国对古巴行动的国会程序</strong>：是否触发《战争权力法》时限、有无议员提案，条目只有"民主党人反对"的概括，不足以写。</li>
+<li><strong>台海军事动态</strong>：仅有BBC年度回顾提到"未公布大型围台军演"与灰色地带行动，属回顾性材料，不构成当日新闻。</li>
+<li><strong>香港资料外泄事故的具体数量与涉事机构</strong>：BBC报道为趋势性描述，缺少可核查的统计口径。</li>
+</ul><nav class="back"><a href="../index.html">← 返回最新一期</a></nav>
+</body>
+</html>
